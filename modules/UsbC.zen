@@ -1,0 +1,119 @@
+"""USB-C receptacle, ESD protection, and the HD3SS3220 as UFP CC controller and SuperSpeed mux."""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("@stdlib/interfaces.zen", "DiffPair")
+load("./Passives.zen", "C", "R")
+
+VBUS = io(Power(voltage="4.5V to 5.5V"), checks=voltage_within("4.5V to 5.5V"))
+V3P3 = io(Power(voltage="3.2V to 3.45V"), checks=voltage_within("3.0V to 3.6V"))
+GND = io(Ground)
+SSTX = io(DiffPair, help="FX3 transmit pair")
+SSRX = io(DiffPair, help="FX3 receive pair")
+USB2 = io(DiffPair)
+OUT1 = io(Net, help="Current advertisement, open drain with pull-up, data sheet table 3")
+OUT2 = io(Net, help="Current advertisement, open drain with pull-up, data sheet table 3")
+OUT3 = io(Net, help="Low when an audio accessory is attached, open drain with pull-up")
+
+TX1 = DiffPair("TX1", impedance="90ohm")
+RX1 = DiffPair("RX1", impedance="90ohm")
+TX2 = DiffPair("TX2", impedance="90ohm")
+RX2 = DiffPair("RX2", impedance="90ohm")
+MUX_TX = DiffPair("MUX_TX", impedance="90ohm")
+CC1 = Net("CC1")
+CC2 = Net("CC2")
+
+# The shell goes to GND, which is also the cable shield return on a bus-powered board.
+Component(
+    name="J_USB",
+    symbol=Symbol("../components/DX07S024JJ2R1300/DX07S024JJ2R1300.kicad_sym"),
+    prefix="J",
+    pins={
+        "VBUS": VBUS,
+        "GND": GND,
+        "SHIELD": GND,
+        "CC1": CC1,
+        "CC2": CC2,
+        "D+": USB2.P,
+        "D-": USB2.N,
+        "SBU1": NotConnected(),
+        "SBU2": NotConnected(),
+        "TX1+": TX1.P,
+        "TX1-": TX1.N,
+        "RX1+": RX1.P,
+        "RX1-": RX1.N,
+        "TX2+": TX2.P,
+        "TX2-": TX2.N,
+        "RX2+": RX2.P,
+        "RX2-": RX2.N,
+    },
+)
+
+
+def esd(name, a, b, c, d):
+    # NC pins carry the same net so that the pairs route straight through the package.
+    Component(
+        name=name,
+        symbol=Symbol("../components/TPD4E05U06DQAR/TPD4E05U06DQAR.kicad_sym"),
+        prefix="D",
+        pins={"D1+": a, "NC1": a, "D1-": b, "NC2": b, "D2+": c, "NC4": c, "D2-": d, "NC5": d, "GND": GND},
+    )
+
+
+esd("D_ESD_SS1", TX1.P, TX1.N, RX1.P, RX1.N)
+esd("D_ESD_SS2", TX2.P, TX2.N, RX2.P, RX2.N)
+esd("D_ESD_USB2", USB2.P, USB2.N, CC1, CC2)
+
+VBUS_DET = Net("VBUS_DET")
+PORT = Net("PORT")
+DIR = Net("DIR")
+
+# UFP: PORT low. GPIO mode: ADDR open.
+Component(
+    name="U_TYPEC",
+    symbol=Symbol("../components/HD3SS3220RNHR/HD3SS3220RNHR.kicad_sym"),
+    pins={
+        "CC1": CC1,
+        "CC2": CC2,
+        "VBUS_DET": VBUS_DET,
+        "TX1P": TX1.P,
+        "TX1N": TX1.N,
+        "RX1P": RX1.P,
+        "RX1N": RX1.N,
+        "TX2P": TX2.P,
+        "TX2N": TX2.N,
+        "RX2P": RX2.P,
+        "RX2N": RX2.N,
+        "VDD5": VBUS,
+        "VCC33": V3P3,
+        "GND": GND,
+        "TXP": MUX_TX.P,
+        "TXN": MUX_TX.N,
+        "RXP": SSRX.P,
+        "RXN": SSRX.N,
+        "SDA_OUT1": OUT1,
+        "SCL_OUT2": OUT2,
+        "INT_N_OUT3": OUT3,
+        "DIR": DIR,
+        "ID": NotConnected(),
+        "VCONN_FAULT_N": NotConnected(),
+        "PORT": PORT,
+        "ADDR": NotConnected(),
+        "CURRENT_MODE": NotConnected(),
+        "EN_N_CC": GND,
+        "EN_N_MUX": GND,
+    },
+)
+R("R_VBUS_DET", "910k", VBUS, VBUS_DET)
+R("R_PORT", "4.7k", PORT, GND)
+R("R_DIR", "200k", V3P3, DIR)
+R("R_OUT1", "200k", V3P3, OUT1)
+R("R_OUT2", "200k", V3P3, OUT2)
+R("R_OUT3", "200k", V3P3, OUT3)
+C("C_VDD5", "100nF", VBUS, GND)
+C("C_VCC33", "100nF", V3P3, GND)
+
+# AC coupling of the FX3 transmitter. The host couples the receive pair on its side.
+C("C_SSTX_P", "100nF", SSTX.P, MUX_TX.P)
+C("C_SSTX_N", "100nF", SSTX.N, MUX_TX.N)
+
+Project(name="UsbC", path="../eda/UsbC", layout=False)

@@ -1,0 +1,191 @@
+"""CYUSB3014 EZ-USB FX3: 32-bit synchronous slave FIFO towards the FPGA, wired per its data sheet and AN70707."""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("@stdlib/interfaces.zen", "DiffPair", "I2c", "Jtag", "Uart")
+load("./Interfaces.zen", "Gpif")
+load("./Passives.zen", "C", "R", "decouple", "ferrite", "test_point")
+
+V5 = io(Power(voltage="4.4V to 5.5V"), checks=voltage_within("4.0V to 6.0V"))
+V3P3 = io(Power(voltage="3.2V to 3.45V"), checks=voltage_within("1.7V to 3.6V"))
+V1P2 = io(Power(voltage="1.16V to 1.24V"), checks=voltage_within("1.15V to 1.25V"))
+GND = io(Ground)
+SSTX = io(DiffPair)
+SSRX = io(DiffPair)
+USB2 = io(DiffPair)
+GPIF = io(Gpif, help="FPGA side of the series terminators")
+UART_TX = io(Net, help="FX3 output")
+UART_RX = io(Net, help="FX3 input")
+I2C = io(I2c)
+TCK = io(Net, help="FPGA JTAG, driven from GPIO50")
+TMS = io(Net, help="FPGA JTAG, driven from GPIO51")
+TDI = io(Net, help="FPGA JTAG, driven from GPIO52")
+TDO = io(Net, help="FPGA JTAG, read by GPIO57")
+
+V1P2_AVDD = Power("V1P2_AVDD", voltage=V1P2.voltage)
+V1P2_U3TX = Power("V1P2_U3TX", voltage=V1P2.voltage)
+V1P2_U3RX = Power("V1P2_U3RX", voltage=V1P2.voltage)
+FX3 = Gpif("FX3")
+PMODE0 = Net("PMODE0")
+PMODE1 = Net("PMODE1")
+PMODE2 = Net("PMODE2")
+RESET_N = Net("FX3_RESET_N")
+XTALIN = Net("XTALIN")
+XTALOUT = Net("XTALOUT")
+R_USB2 = Net("R_USB2")
+R_USB3 = Net("R_USB3")
+GPIO50 = Net("GPIO50")
+GPIO51 = Net("GPIO51")
+GPIO52 = Net("GPIO52")
+GPIO57 = Net("GPIO57")
+
+CONTROL = ["PCLK", "SLCS_N", "SLWR_N", "SLRD_N", "SLOE_N", "PKTEND_N", "A0", "A1", "FLAGA", "FLAGB"]
+UNUSED = [
+    "GPIO23", "GPIO25", "GPIO26", "GPIO27", "GPIO45", "INT_N", "UART_CTS", "UART_RTS", "OTG_ID", "CLKIN", "CLKIN_32",
+    "TDI", "TDO", "TRST_N", "TMS", "TCK", "O60", "VBATT",
+]  # fmt: skip
+
+pins = {
+    "I2C_SCL": I2C.SCL,
+    "I2C_SDA": I2C.SDA,
+    "UART_TX": UART_TX,
+    "UART_RX": UART_RX,
+    "GPIO50": GPIO50,
+    "GPIO51": GPIO51,
+    "GPIO52": GPIO52,
+    "GPIO57": GPIO57,
+    "PMODE0": PMODE0,
+    "PMODE1": PMODE1,
+    "PMODE2": PMODE2,
+    "SSTXP": SSTX.P,
+    "SSTXM": SSTX.N,
+    "SSRXP": SSRX.P,
+    "SSRXM": SSRX.N,
+    "R_USB3": R_USB3,
+    "R_USB2": R_USB2,
+    "DP": USB2.P,
+    "DM": USB2.N,
+    "XTALIN": XTALIN,
+    "XTALOUT": XTALOUT,
+    # FSLC[2:0] = 000 selects the 19.2 MHz crystal.
+    "FSLC0": GND,
+    "FSLC1": GND,
+    "FSLC2": GND,
+    "RESET_N": RESET_N,
+    "VDD": V1P2,
+    "AVDD": V1P2_AVDD,
+    "U3TXVDDQ": V1P2_U3TX,
+    "U3RXVDDQ": V1P2_U3RX,
+    "VIO1": V3P3,
+    "VIO2": V3P3,
+    "VIO3": V3P3,
+    "VIO4": V3P3,
+    "VIO5": V3P3,
+    "CVDDQ": V3P3,
+    "VBUS": V5,
+    "VSS": GND,
+    "AVSS": GND,
+    "U3VSSQ": GND,
+}
+pins.update({n: getattr(FX3, n) for n in ["DQ" + str(i) for i in range(32)] + CONTROL})
+pins.update({n: NotConnected() for n in UNUSED})
+
+Component(
+    name="U_FX3",
+    symbol=Symbol("../components/CYUSB3014-BZXI/CYUSB3014-BZXI.kicad_sym"),
+    pins=pins,
+)
+
+# 22 ohm series termination on the GPIF bus (AN70707). Each array holds lines that are neighbours in the layout,
+# with the FX3 ball row L facing FPGA bank 15.
+ARRAYS = [
+    ["DQ18", "DQ21", "DQ29", "DQ19"],
+    ["DQ22", "DQ25", "DQ16", "DQ20"],
+    ["DQ23", "DQ26", "DQ27", "DQ31"],
+    ["DQ17", "DQ24", "A1", "A0"],
+    ["DQ28", "DQ30", "SLWR_N", "SLOE_N"],
+    ["SLRD_N", "DQ2", "SLCS_N", "DQ14"],
+    ["PKTEND_N", "DQ15", "DQ5", "DQ9"],
+    ["DQ7", "DQ4", "DQ1", "DQ13"],
+    ["DQ8", "DQ11", "DQ6", "DQ3"],
+    ["DQ0", "DQ12", "DQ10", None],
+]
+for i, lines in enumerate(ARRAYS):
+    array = {}
+    for k, line in enumerate(lines):
+        array[str(k + 1) + "A"] = getattr(GPIF, line) if line else NotConnected()
+        array[str(k + 1) + "B"] = getattr(FX3, line) if line else NotConnected()
+    Component(
+        name="RN_GPIF_" + str(i + 1),
+        symbol=Symbol("../components/4D02WGJ0220TCE/4D02WGJ0220TCE.kicad_sym"),
+        prefix="RN",
+        properties={"value": "4x22"},
+        pins=array,
+    )
+for line in ["PCLK", "FLAGA", "FLAGB"]:
+    R("R_" + line, "22", getattr(GPIF, line), getattr(FX3, line))
+
+# 19.2 MHz crystal, CL = 12 pF: 2 x (12 pF - 3 pF stray) = 18 pF.
+Component(
+    name="Y_FX3",
+    symbol=Symbol("../components/XL2EL89COI-111YLC-19.2M/XL2EL89COI-111YLC-19.2M.kicad_sym"),
+    prefix="Y",
+    pins={"XIN": XTALIN, "XOUT": XTALOUT, "GND": GND},
+    properties={"value": "19.2MHz 12pF"},
+)
+C("C_XTALIN", "18pF", XTALIN, GND)
+C("C_XTALOUT", "18pF", XTALOUT, GND)
+
+R("R_USB3", "200", R_USB3, GND)
+R("R_USB2", "6.04k", R_USB2, GND)
+
+# PMODE[2:0]: F11 = USB boot (fitted), F1F = I2C with USB fallback, 1FF = I2C only. F = floating.
+R("R_PMODE0_PU", "10k", V3P3, PMODE0)
+R("R_PMODE1_PU", "10k", V3P3, PMODE1)
+R("R_PMODE2_PU", "10k", V3P3, PMODE2, dnp=True)
+R("R_PMODE0_PD", "10k", PMODE0, GND, dnp=True)
+R("R_PMODE1_PD", "10k", PMODE1, GND, dnp=True)
+R("R_PMODE2_PD", "10k", PMODE2, GND, dnp=True)
+
+R("R_RESET", "10k", V3P3, RESET_N)
+C("C_RESET", "1uF", RESET_N, GND)
+test_point("TP_FX3_RESET", RESET_N)
+
+R("R_SCL", "2k", V3P3, I2C.SCL)
+R("R_SDA", "2k", V3P3, I2C.SDA)
+
+# Boot EEPROM at 0x50 for the I2C boot option.
+Component(
+    name="U_EEPROM",
+    symbol=Symbol("../components/AT24CM02-SSHM-T/AT24CM02-SSHM-T.kicad_sym"),
+    pins={
+        "VCC": V3P3,
+        "GND": GND,
+        "A2": GND,
+        "WP": GND,
+        "SCL": I2C.SCL,
+        "SDA": I2C.SDA,
+        "NC1": NotConnected(),
+        "NC2": NotConnected(),
+    },
+    dnp=True,
+)
+C("C_EEPROM", "100nF", V3P3, GND)
+
+R("R_JTAG_TCK", "0", GPIO50, TCK)
+R("R_JTAG_TMS", "0", GPIO51, TMS)
+R("R_JTAG_TDI", "0", GPIO52, TDI)
+R("R_JTAG_TDO", "0", TDO, GPIO57)
+
+ferrite("FB_AVDD", V1P2, V1P2_AVDD)
+ferrite("FB_U3TX", V1P2, V1P2_U3TX)
+ferrite("FB_U3RX", V1P2, V1P2_U3RX)
+
+decouple("C_VDD", V1P2, GND, [("22uF", 1), ("100nF", 3), ("10nF", 4)])
+decouple("C_AVDD", V1P2_AVDD, GND, [("2.2uF", 1), ("100nF", 1)])
+decouple("C_U3TX", V1P2_U3TX, GND, [("22uF", 1), ("100nF", 1)])
+decouple("C_U3RX", V1P2_U3RX, GND, [("22uF", 1), ("100nF", 1)])
+for rail in ["VIO1", "VIO2", "VIO3", "VIO4", "VIO5", "CVDDQ"]:
+    decouple("C_" + rail, V3P3, GND, [("100nF", 1), ("10nF", 1)])
+C("C_FX3_VBUS", "100nF", V5, GND)
+
+Project(name="Fx3", path="../eda/Fx3", layout=False)

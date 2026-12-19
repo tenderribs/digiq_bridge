@@ -1,0 +1,369 @@
+(footprint "JAE_DX07S024JJ2"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "JAE DX07S024JJ2 USB Type-C receptacle, JAE MB-0297-3; board edge 4.85 mm from the peg line")
+	(property "Reference" "REF**"
+		(at 0 -5 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "JAE_DX07S024JJ2"
+		(at 0 7 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "A1" smd rect
+		(at -2.625 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B12" smd rect
+		(at -2.875 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A2" smd rect
+		(at -2.125 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B11" smd rect
+		(at -2.375 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A3" smd rect
+		(at -1.625 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B10" smd rect
+		(at -1.875 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A4" smd rect
+		(at -1.125 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B9" smd rect
+		(at -1.375 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A5" smd rect
+		(at -0.625 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B8" smd rect
+		(at -0.875 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A6" smd rect
+		(at -0.125 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B7" smd rect
+		(at -0.375 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A7" smd rect
+		(at 0.375 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B6" smd rect
+		(at 0.125 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A8" smd rect
+		(at 0.875 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B5" smd rect
+		(at 0.625 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A9" smd rect
+		(at 1.375 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B4" smd rect
+		(at 1.125 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A10" smd rect
+		(at 1.875 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B3" smd rect
+		(at 1.625 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A11" smd rect
+		(at 2.375 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B2" smd rect
+		(at 2.125 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "A12" smd rect
+		(at 2.875 -2.7)
+		(size 0.27 0.9)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "B1" smd rect
+		(at 2.625 -1.1)
+		(size 0.27 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at -3.6 0)
+		(size 0.6 0.6)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole oval
+		(at 3.6 -0.065)
+		(size 0.85 0.5)
+		(drill oval 0.85 0.5)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "SH" thru_hole oval
+		(at -4.32 -2)
+		(size 1.2 2.3)
+		(drill oval 0.6 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "SH" thru_hole oval
+		(at -3.995 -1.4)
+		(size 1.65 1.1)
+		(drill oval 1.25 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "SH" thru_hole oval
+		(at -4.32 3.05)
+		(size 1.3 2.6)
+		(drill oval 0.7 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "SH" thru_hole oval
+		(at 4.32 -2)
+		(size 1.2 2.3)
+		(drill oval 0.6 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "SH" thru_hole oval
+		(at 3.995 -1.4)
+		(size 1.65 1.1)
+		(drill oval 1.25 0.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "SH" thru_hole oval
+		(at 4.32 3.05)
+		(size 1.3 2.6)
+		(drill oval 0.7 2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(zone
+		(net 0)
+		(net_name "")
+		(layer "F.Cu")
+		(name "shell keepout")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+		)
+		(polygon
+			(pts
+				(xy -3.9 -0.4) (xy 3.9 -0.4) (xy 3.9 4.85) (xy -3.9 4.85)
+			)
+		)
+	)
+	(fp_line
+		(start -4.47 -2.87)
+		(end 4.47 -2.87)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.47 -2.87)
+		(end 4.47 5.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.47 5.3)
+		(end -4.47 5.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -4.47 5.3)
+		(end -4.47 -2.87)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -6 4.85)
+		(end 6 4.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+	)
+	(fp_text user "PCB edge"
+		(at 0 4.2 0)
+		(layer "Dwgs.User")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(fp_line
+		(start -4.6 0.2)
+		(end -4.6 1.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 4.6 0.2)
+		(end 4.6 1.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -2.625 -3.45)
+		(end -2.625 -3.8)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 1.5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_line
+		(start -5.25 -3.45)
+		(end 5.25 -3.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.25 -3.45)
+		(end 5.25 5.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.25 5.6)
+		(end -5.25 5.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -5.25 5.6)
+		(end -5.25 -3.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../components/DX07S024JJ2R1300/DX07S024JJ2_envelope.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,10 +1,101 @@
-"""
-digiq_bridge
-"""
+"""R&S Digital I/Q (LVDS 7:1) to USB 3 bridge. Requirements: spec.md."""
 
-Board(
-    name="digiq_bridge",
-    path="eda",
-    layers=4,
-    schematic=True,
+load("@stdlib/interfaces.zen", "DiffPair", "I2c")
+load("modules/Interfaces.zen", "Gpif")
+load("modules/Passives.zen", "set_lcsc")
+
+PowerTree = Module("modules/Power.zen")
+UsbC = Module("modules/UsbC.zen")
+Fx3 = Module("modules/Fx3.zen")
+Fpga = Module("modules/Fpga.zen")
+DigIqInput = Module("modules/DigIqInput.zen")
+
+VBUS = Power("VBUS", voltage="4.5V to 5.5V")
+V5 = Power("V5", voltage="4.4V to 5.5V")
+V1P0 = Power("V1P0", voltage="0.97V to 1.03V")
+V1P2 = Power("V1P2", voltage="1.16V to 1.24V")
+V1P8 = Power("V1P8", voltage="1.74V to 1.86V")
+V2P5 = Power("V2P5", voltage="2.45V to 2.55V")
+V3P3 = Power("V3P3", voltage="3.2V to 3.45V")
+GND = Ground("GND")
+
+SDAT = [DiffPair("SDAT" + str(i), impedance="100ohm") for i in range(8)]
+CLK1 = DiffPair("CLK1", impedance="100ohm")
+INFO_CLK = Net("INFO_CLK")
+INFO_DAT = Net("INFO_DAT")
+
+SSTX = DiffPair("SSTX", impedance="90ohm")
+SSRX = DiffPair("SSRX", impedance="90ohm")
+USB2 = DiffPair("USB_D", impedance="90ohm")
+USBC_OUT1 = Net("USBC_OUT1")
+USBC_OUT2 = Net("USBC_OUT2")
+USBC_OUT3 = Net("USBC_OUT3")
+
+GPIF = Gpif("GPIF")
+FX3_UART_TX = Net("FX3_UART_TX")
+FX3_UART_RX = Net("FX3_UART_RX")
+I2C = I2c("I2C")
+JTAG_TCK = Net("JTAG_TCK")
+JTAG_TMS = Net("JTAG_TMS")
+JTAG_TDI = Net("JTAG_TDI")
+JTAG_TDO = Net("JTAG_TDO")
+
+lanes = {"SDAT" + str(i): SDAT[i] for i in range(8)}
+
+PowerTree(name="POWER", VBUS=VBUS, V5=V5, V1P0=V1P0, V1P2=V1P2, V1P8=V1P8, V2P5=V2P5, V3P3=V3P3, GND=GND)
+DigIqInput(name="DIGIQ", V3P3=V3P3, GND=GND, CLK1=CLK1, INFO_CLK=INFO_CLK, INFO_DAT=INFO_DAT, **lanes)
+Fpga(
+    name="FPGA",
+    V1P0=V1P0,
+    V1P8=V1P8,
+    V2P5=V2P5,
+    V3P3=V3P3,
+    GND=GND,
+    CLK1=CLK1,
+    INFO_CLK=INFO_CLK,
+    INFO_DAT=INFO_DAT,
+    GPIF=GPIF,
+    FX3_UART_TX=FX3_UART_TX,
+    FX3_UART_RX=FX3_UART_RX,
+    I2C=I2C,
+    USBC_OUT1=USBC_OUT1,
+    USBC_OUT2=USBC_OUT2,
+    USBC_OUT3=USBC_OUT3,
+    TCK=JTAG_TCK,
+    TMS=JTAG_TMS,
+    TDI=JTAG_TDI,
+    TDO=JTAG_TDO,
+    **lanes,
 )
+Fx3(
+    name="FX3",
+    V5=V5,
+    V3P3=V3P3,
+    V1P2=V1P2,
+    GND=GND,
+    SSTX=SSTX,
+    SSRX=SSRX,
+    USB2=USB2,
+    GPIF=GPIF,
+    UART_TX=FX3_UART_TX,
+    UART_RX=FX3_UART_RX,
+    I2C=I2C,
+    TCK=JTAG_TCK,
+    TMS=JTAG_TMS,
+    TDI=JTAG_TDI,
+    TDO=JTAG_TDO,
+)
+UsbC(
+    name="USBC",
+    VBUS=VBUS,
+    V3P3=V3P3,
+    GND=GND,
+    SSTX=SSTX,
+    SSRX=SSRX,
+    USB2=USB2,
+    OUT1=USBC_OUT1,
+    OUT2=USBC_OUT2,
+    OUT3=USBC_OUT3,
+)
+
+Board(name="digiq_bridge", path="eda", layers=4, schematic=True, modifiers=[set_lcsc])

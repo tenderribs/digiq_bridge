@@ -1,0 +1,64 @@
+"""26-pin MDR input. Pin k and pin k + 12 form a pair. The cable is assumed straight through."""
+
+load("@stdlib/interfaces.zen", "DiffPair")
+load("./Passives.zen", "C", "R")
+
+V3P3 = io(Power(voltage="3.2V to 3.45V"))
+GND = io(Ground)
+SDAT0 = io(DiffPair)
+SDAT1 = io(DiffPair)
+SDAT2 = io(DiffPair)
+SDAT3 = io(DiffPair)
+SDAT4 = io(DiffPair)
+SDAT5 = io(DiffPair)
+SDAT6 = io(DiffPair)
+SDAT7 = io(DiffPair)
+CLK1 = io(DiffPair)
+INFO_CLK = io(Net)
+INFO_DAT = io(Net)
+
+CHASSIS = Net("CHASSIS")
+MDR_INFO_CLK = Net("MDR_INFO_CLK")
+MDR_INFO_DAT = Net("MDR_INFO_DAT")
+
+pins = {
+    "1": GND,  # CLK2_P, grounded at the source
+    "14": GND,  # CLK2_M, grounded at the source
+    "2": GND,
+    "19": GND,
+    "26": GND,
+    "7": MDR_INFO_CLK,
+    "20": MDR_INFO_DAT,
+    "8": NotConnected(),  # 5VD, not connected at the source
+    "SHELL": CHASSIS,
+}
+for pin, pair in {
+    3: SDAT0,
+    4: SDAT1,
+    5: SDAT2,
+    6: CLK1,
+    9: SDAT3,
+    10: SDAT4,
+    11: SDAT5,
+    12: SDAT6,
+    13: SDAT7,
+}.items():
+    pins[str(pin)] = pair.P
+    pins[str(pin + 12)] = pair.N
+
+Component(
+    name="J_DIGIQ",
+    symbol=Symbol("../components/10226-1210PE/10226-1210PE.kicad_sym"),
+    prefix="J",
+    pins=pins,
+)
+
+R("R_INFO_CLK", "33", MDR_INFO_CLK, INFO_CLK)
+R("R_INFO_DAT", "33", MDR_INFO_DAT, INFO_DAT)
+R("R_INFO_CLK_PU", "4.7k", V3P3, MDR_INFO_CLK)
+R("R_INFO_DAT_PU", "4.7k", V3P3, MDR_INFO_DAT)
+
+R("R_CHASSIS", "1M", CHASSIS, GND)
+C("C_CHASSIS", "4.7nF", CHASSIS, GND)
+
+Project(name="DigIqInput", path="../eda/DigIqInput", layout=False)

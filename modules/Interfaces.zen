@@ -1,0 +1,8 @@
+def _gpif_nets():
+    nets = {"DQ" + str(i): Net() for i in range(32)}
+    for n in ["PCLK", "SLCS_N", "SLWR_N", "SLRD_N", "SLOE_N", "PKTEND_N", "A0", "A1", "FLAGA", "FLAGB"]:
+        nets[n] = Net()
+    return nets
+
+
+Gpif = interface(**_gpif_nets())

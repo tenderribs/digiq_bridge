@@ -1,0 +1,251 @@
+"""XC7A35T in FTG256 with configuration flash, JTAG, 100 MHz oscillator, LEDs and buttons.
+
+Bank 35 runs at 2.5 V and receives the LVDS lanes. Banks 0, 14, 15 and 34 run at 3.3 V: bank 14 has the flash, the
+oscillator and the slow control lines, bank 15 the GPIF bus, bank 34 the INFO lines.
+"""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("@stdlib/interfaces.zen", "DiffPair", "I2c")
+load("./FpgaPins.zen", "FPGA_IO")
+load("./Interfaces.zen", "Gpif")
+load("./Passives.zen", "C", "R", "decouple", "led")
+
+V1P0 = io(Power(voltage="0.97V to 1.03V"), checks=voltage_within("0.95V to 1.05V"))
+V1P8 = io(Power(voltage="1.74V to 1.86V"), checks=voltage_within("1.71V to 1.89V"))
+V2P5 = io(Power(voltage="2.45V to 2.55V"), checks=voltage_within("2.375V to 2.625V"))
+V3P3 = io(Power(voltage="3.2V to 3.45V"), checks=voltage_within("3.135V to 3.465V"))
+GND = io(Ground)
+SDAT0 = io(DiffPair)
+SDAT1 = io(DiffPair)
+SDAT2 = io(DiffPair)
+SDAT3 = io(DiffPair)
+SDAT4 = io(DiffPair)
+SDAT5 = io(DiffPair)
+SDAT6 = io(DiffPair)
+SDAT7 = io(DiffPair)
+CLK1 = io(DiffPair)
+INFO_CLK = io(Net)
+INFO_DAT = io(Net)
+GPIF = io(Gpif)
+FX3_UART_TX = io(Net, help="FPGA input")
+FX3_UART_RX = io(Net, help="FPGA output")
+I2C = io(I2c)
+USBC_OUT1 = io(Net)
+USBC_OUT2 = io(Net)
+USBC_OUT3 = io(Net)
+TCK = io(Net)
+TMS = io(Net)
+TDI = io(Net)
+TDO = io(Net)
+
+CLK_100M = Net("CLK_100M")
+OSC_OUT = Net("OSC_OUT")
+FLASH_CS_N = Net("FLASH_CS_N")
+FLASH_CLK = Net("FLASH_CLK")
+CCLK = Net("CCLK")
+FLASH_D0 = Net("FLASH_D0")
+FLASH_D1 = Net("FLASH_D1")
+FLASH_D2 = Net("FLASH_D2")
+FLASH_D3 = Net("FLASH_D3")
+PROGRAM_B = Net("PROGRAM_B")
+INIT_B = Net("INIT_B")
+DONE = Net("DONE")
+PUDC_B = Net("PUDC_B")
+BUTTON_N = Net("BUTTON_N")
+LED = [Net("LED" + str(i)) for i in range(4)]
+
+# (lane, P ball, N ball) in bank 35. The lanes run top to bottom in the order of the MDR pads, to avoid crossings. Lanes and
+# the polarity inside a pair may be swapped here for the layout; the constraint file must follow. CLK1 must stay on an
+# MRCC or SRCC pair: L11 (E3, D3), L12 (D4, C4), L13 (F5, E5) or L14 (F4, F3).
+LVDS = [
+    (SDAT7, "B4", "A3"),
+    (SDAT6, "B2", "A2"),
+    (SDAT5, "C1", "B1"),
+    (SDAT4, "C3", "C2"),
+    (SDAT3, "E2", "D1"),
+    (CLK1, "F4", "F3"),
+    (SDAT2, "G2", "G1"),
+    (SDAT1, "H2", "H1"),
+    (SDAT0, "K1", "J1"),
+]
+
+# Balls of bank 15, matched to the FX3 ball order to keep the bus free of crossings.
+GPIF_BALLS = {
+    "DQ0": "H11", "DQ1": "F12", "DQ2": "D9", "DQ3": "H12", "DQ4": "F13", "DQ5": "E11", "DQ6": "H13", "DQ7": "F14",
+    "DQ8": "G14", "DQ9": "F15", "DQ10": "J15", "DQ11": "H16", "DQ12": "J16", "DQ13": "G16", "DQ14": "E15",
+    "DQ15": "E12", "DQ16": "B16", "DQ17": "C16", "DQ18": "A15", "DQ19": "A13", "DQ20": "B15", "DQ21": "A14",
+    "DQ22": "A12", "DQ23": "B14", "DQ24": "C12", "DQ25": "A10", "DQ26": "B12", "DQ27": "B11", "DQ28": "C11",
+    "DQ29": "A9", "DQ30": "C9", "DQ31": "B10", "PCLK": "D14", "SLCS_N": "E16", "SLWR_N": "D16", "SLRD_N": "D13",
+    "SLOE_N": "D15", "PKTEND_N": "E13", "A0": "C13", "A1": "C14", "FLAGA": "D11", "FLAGB": "D10",
+}  # fmt: skip
+
+balls = {
+    # Bank 34
+    "M2": INFO_CLK,
+    "M1": INFO_DAT,
+    # Bank 14
+    "L12": FLASH_CS_N,
+    "J13": FLASH_D0,
+    "J14": FLASH_D1,
+    "K15": FLASH_D2,
+    "K16": FLASH_D3,
+    "L15": PUDC_B,
+    "N11": CLK_100M,  # L13P, MRCC
+    "M16": FX3_UART_TX,
+    "N16": FX3_UART_RX,
+    "P15": I2C.SCL,
+    "P16": I2C.SDA,
+    "R15": USBC_OUT1,
+    "R16": USBC_OUT2,
+    "T14": USBC_OUT3,
+    "T7": LED[0],
+    "T8": LED[1],
+    "T9": LED[2],
+    "T10": LED[3],
+    "T5": BUTTON_N,
+}
+for pair, p, n in LVDS:
+    check(
+        FPGA_IO[p].split("P_")[0] == FPGA_IO[n].split("N_")[0] and FPGA_IO[p].endswith("_35"),
+        p + " and " + n + " are not the P and N balls of one pair in bank 35",
+    )
+    check(pair != CLK1 or "CC_" in FPGA_IO[p], "CLK1 must use a clock-capable pair")
+    balls[p] = pair.P
+    balls[n] = pair.N
+check("CC_" in FPGA_IO["N11"], "CLK_100M must use a clock-capable ball")
+for line, ball in GPIF_BALLS.items():
+    check(FPGA_IO[ball].endswith("_15"), "GPIF " + line + " must be in bank 15")
+    balls[ball] = getattr(GPIF, line)
+
+pins = {name: balls[ball] if ball in balls else NotConnected() for ball, name in FPGA_IO.items()}
+pins.update(
+    {
+        "CCLK_0": CCLK,
+        "PROGRAM_B_0": PROGRAM_B,
+        "INIT_B_0": INIT_B,
+        "DONE_0": DONE,
+        # M[2:0] = 001: master SPI. CFGBVS high: bank 0 at 3.3 V.
+        "M0_0": V3P3,
+        "M1_0": GND,
+        "M2_0": GND,
+        "CFGBVS_0": V3P3,
+        "TCK_0": TCK,
+        "TMS_0": TMS,
+        "TDI_0": TDI,
+        "TDO_0": TDO,
+        # XADC not used (UG480, UG483).
+        "VP_0": GND,
+        "VN_0": GND,
+        "VREFP_0": GND,
+        "VREFN_0": GND,
+        "DXP_0": GND,
+        "DXN_0": GND,
+        "GNDADC_0": GND,
+        "VCCADC_0": V1P8,
+        "VCCBATT_0": V1P8,
+        "VCCINT": V1P0,
+        "VCCBRAM": V1P0,
+        "VCCAUX": V1P8,
+        "VCCO_0": V3P3,
+        "VCCO_14": V3P3,
+        "VCCO_15": V3P3,
+        "VCCO_34": V3P3,
+        "VCCO_35": V2P5,
+        "GND": GND,
+    }
+)
+Component(
+    name="U_FPGA",
+    symbol=Symbol("../components/XC7A35T-2FTG256C/XC7A35T-2FTG256C.kicad_sym"),
+    pins=pins,
+    properties={"alternatives": [Part(mpn="XC7A35T-1FTG256C", manufacturer="AMD")]},
+)
+
+# Configuration. PUDC_B low: pull-ups on all user I/O until the FPGA is configured.
+R("R_PUDC", "1k", PUDC_B, GND)
+R("R_PROGRAM", "4.7k", V3P3, PROGRAM_B)
+R("R_INIT", "4.7k", V3P3, INIT_B)
+R("R_DONE", "330", V3P3, DONE)
+
+
+def button(name, net):
+    Component(
+        name=name,
+        symbol=Symbol("../components/TS-1187A-B-A-B/TS-1187A-B-A-B.kicad_sym"),
+        prefix="SW",
+        pins={"1": net, "2": GND},
+    )
+
+
+button("SW_PROGRAM", PROGRAM_B)
+button("SW_USER", BUTTON_N)
+R("R_BUTTON", "10k", V3P3, BUTTON_N)
+
+Component(
+    name="U_FLASH",
+    symbol=Symbol("../components/W25Q128JVSIQ/W25Q128JVSIQ.kicad_sym"),
+    pins={
+        "CS_N": FLASH_CS_N,
+        "CLK": FLASH_CLK,
+        "DI_IO0": FLASH_D0,
+        "DO_IO1": FLASH_D1,
+        "WP_N_IO2": FLASH_D2,
+        "HOLD_N_IO3": FLASH_D3,
+        "VCC": V3P3,
+        "GND": GND,
+    },
+)
+R("R_CCLK", "22", CCLK, FLASH_CLK)
+R("R_FLASH_CS", "4.7k", V3P3, FLASH_CS_N)
+R("R_FLASH_D2", "4.7k", V3P3, FLASH_D2)
+R("R_FLASH_D3", "4.7k", V3P3, FLASH_D3)
+C("C_FLASH", "100nF", V3P3, GND)
+
+# Xilinx 14-pin, 2 mm JTAG header.
+jtag = {str(i): GND for i in range(1, 12, 2)}
+jtag.update({"2": V3P3, "4": TMS, "6": TCK, "8": TDO, "10": TDI})
+jtag.update({str(i): NotConnected() for i in [12, 13, 14]})
+Component(
+    name="J_JTAG",
+    symbol=Symbol("../components/X4621WV-2x07I-C40D28/X4621WV-2x07I-C40D28.kicad_sym"),
+    prefix="J",
+    pins=jtag,
+)
+
+Component(
+    name="Y_100M",
+    symbol=Symbol("../components/OT3225100MJBA4SL/OT3225100MJBA4SL.kicad_sym"),
+    prefix="Y",
+    pins={"VDD": V3P3, "OE": V3P3, "GND": GND, "OUT": OSC_OUT},
+    properties={"value": "100MHz"},
+)
+R("R_OSC", "22", OSC_OUT, CLK_100M)
+C("C_OSC", "100nF", V3P3, GND)
+
+LED_DONE_A = Net("LED_DONE_A")
+LED_INIT_A = Net("LED_INIT_A")
+R("R_LED_DONE", "1k", DONE, LED_DONE_A)
+led("LED_DONE", "green", LED_DONE_A, GND)
+R("R_LED_INIT", "1k", V3P3, LED_INIT_A)
+led("LED_INIT", "red", LED_INIT_A, INIT_B)
+for i in range(4):
+    anode = Net("LED" + str(i) + "_A")
+    R("R_LED" + str(i), "1k", LED[i], anode)
+    led("LED_USER" + str(i), "green", anode, GND)
+
+# Decoupling: UG483 table 2-1, XC7A35T in FTG256. The 47 uF bulk capacitors are the regulator outputs in Power.zen.
+Component(
+    name="C_VCCINT_100uF",
+    symbol=Symbol("../components/6TPE100MAZB/6TPE100MAZB.kicad_sym"),
+    prefix="C",
+    pins={"+": V1P0, "-": GND},
+    properties={"value": "100uF 6.3V 35mR"},
+)
+decouple("C_VCCINT", V1P0, GND, [("4.7uF", 2), ("0.47uF", 3)])
+decouple("C_VCCBRAM", V1P0, GND, [("0.47uF", 1)])
+decouple("C_VCCAUX", V1P8, GND, [("4.7uF", 2), ("0.47uF", 3)])
+C("C_VCCADC", "100nF", V1P8, GND)
+for bank, rail in {"14": V3P3, "15": V3P3, "34": V3P3, "35": V2P5}.items():
+    decouple("C_VCCO_" + bank, rail, GND, [("4.7uF", 2), ("0.47uF", 4)])
+
+Project(name="Fpga", path="../eda/Fpga", layout=False)

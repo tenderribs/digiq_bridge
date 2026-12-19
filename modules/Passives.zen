@@ -1,0 +1,165 @@
+"""Passives from JLCPCB stock, and the MPN to LCSC table behind the BOM export."""
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Led = Module("@stdlib/generics/Led.zen")
+TestPoint = Module("@stdlib/generics/TestPoint.zen")
+
+RESISTORS = {
+    "0": "0402WGF0000TCE",
+    "22": "0402WGF220JTCE",
+    "33": "0402WGF330JTCE",
+    "200": "0402WGF2000TCE",
+    "330": "0402WGF3300TCE",
+    "1k": "0402WGF1001TCE",
+    "2k": "0402WGF2001TCE",
+    "4.7k": "0402WGF4701TCE",
+    "6.04k": "0402WGF6041TCE",
+    "10k": "0402WGF1002TCE",
+    "15k": "0402WGF1502TCE",
+    "20k": "0402WGF2002TCE",
+    "30k": "0402WGF3002TCE",
+    "68k": "0402WGF6802TCE",
+    "100k": "0402WGF1003TCE",
+    "200k": "0402WGF2003TCE",
+    "910k": "0402WGF9103TCE",
+    "1M": "0402WGF1004TCE",
+}
+
+# value: (package, rating, dielectric, MPN, manufacturer)
+SAMSUNG = "Samsung Electro-Mechanics"
+CAPACITORS = {
+    "18pF": ("0402", "50V", "C0G", "0402CG180J500NT", "FH"),
+    "4.7nF": ("1206", "1kV", "X7R", "CC1206KKX7RCBB472", "YAGEO"),
+    "10nF": ("0402", "50V", "X7R", "CL05B103KB5NNNC", SAMSUNG),
+    "100nF": ("0402", "50V", "X7R", "CL05B104KB54PNC", SAMSUNG),
+    "0.47uF": ("0402", "10V", "X5R", "CL05A474KP5NNNC", SAMSUNG),
+    "1uF": ("0402", "25V", "X5R", "CL05A105KA5NQNC", SAMSUNG),
+    "2.2uF": ("0603", "16V", "X5R", "CL10A225KO8NNNC", SAMSUNG),
+    "4.7uF": ("0603", "16V", "X5R", "CL10A475KO8NNNC", SAMSUNG),
+    "4.7uF 25V": ("0805", "25V", "X5R", "CL21A475KAQNNNE", SAMSUNG),
+    "10uF": ("0805", "25V", "X5R", "CL21A106KAYNNNE", SAMSUNG),
+    "22uF": ("0805", "25V", "X5R", "CL21A226MAQNNNE", SAMSUNG),
+    "47uF": ("1206", "10V", "X5R", "CL31A476MPHNNNE", SAMSUNG),
+}
+
+LCSC = {
+    "0402WGF0000TCE": "C17168",
+    "0402WGF220JTCE": "C25092",
+    "0402WGF330JTCE": "C25105",
+    "0402WGF2000TCE": "C25087",
+    "0402WGF3300TCE": "C25104",
+    "0402WGF1001TCE": "C11702",
+    "0402WGF2001TCE": "C4109",
+    "0402WGF4701TCE": "C25900",
+    "0402WGF6041TCE": "C25913",
+    "0402WGF1002TCE": "C25744",
+    "0402WGF1502TCE": "C25756",
+    "0402WGF2002TCE": "C25765",
+    "0402WGF3002TCE": "C25776",
+    "0402WGF6802TCE": "C36871",
+    "0402WGF1003TCE": "C25741",
+    "0402WGF2003TCE": "C25764",
+    "0402WGF9103TCE": "C25800",
+    "0402WGF1004TCE": "C26083",
+    "0402CG180J500NT": "C1549",
+    "CC1206KKX7RCBB472": "C107198",
+    "CL05B103KB5NNNC": "C15195",
+    "CL05B104KB54PNC": "C307331",
+    "CL05A474KP5NNNC": "C47339",
+    "CL05A105KA5NQNC": "C52923",
+    "CL10A225KO8NNNC": "C23630",
+    "CL10A475KO8NNNC": "C19666",
+    "CL21A475KAQNNNE": "C1779",
+    "CL21A106KAYNNNE": "C15850",
+    "CL21A226MAQNNNE": "C45783",
+    "CL31A476MPHNNNE": "C96123",
+    "6TPE100MAZB": "C79109",
+    "4D02WGJ0220TCE": "C25499",
+    "BLM18KG121TN1D": "C85831",
+    "FTC252012S1R0MBCA": "C5832370",
+    "KT-0603R": "C2286",
+    "19-217/G7C-AN1P2/6T": "C2986030",
+    "SMBJ5.0A-13-F": "C110528",
+    "XC7A35T-2FTG256C": "C181716",
+    "CYUSB3014-BZXI": "C57294",
+    "HD3SS3220RNHR": "C165155",
+    "DX07S024JJ2R1300": "C2977282",
+    "TPD4E05U06DQAR": "C138714",
+    "W25Q128JVSIQ": "C97521",
+    "TPS62A02DRLR": "C5350187",
+    "TLV75525PDRVR": "C544744",
+    "SY6280AAC": "C55136",
+    "OT3225100MJBA4SL": "C4353707",
+    "XL2EL89COI-111YLC-19.2M": "C18213026",
+    "AT24CM02-SSHM-T": "C779670",
+    "TS-1187A-B-A-B": "C318884",
+    "X4621WV-2x07I-C40D28": "C706982",
+}
+
+# No LCSC number: JLCPCB Global Sourcing, DigiKey 3M1817-ND.
+GLOBAL_SOURCING = ["10226-1210PE"]
+
+
+def set_lcsc(component):
+    """Component modifier: add the LCSC field, and stop the build on a part that cannot be ordered."""
+    if not hasattr(component, "skip_bom") or component.skip_bom:
+        return
+    mpn = component.mpn
+    if mpn in LCSC:
+        component.LCSC = LCSC[mpn]
+    elif mpn in GLOBAL_SOURCING:
+        component.LCSC = "Global Sourcing"
+    else:
+        error("No LCSC number for " + component.name + " (" + str(mpn) + ")")
+
+
+def R(name, value, p1, p2, dnp=False):
+    Resistor(
+        name=name, value=value, package="0402", mpn=RESISTORS[value], manufacturer="UNI-ROYAL", P1=p1, P2=p2, dnp=dnp
+    )
+
+
+def C(name, value, p1, p2, dnp=False):
+    package, rating, dielectric, mpn, manufacturer = CAPACITORS[value]
+    Capacitor(
+        name=name,
+        value=value.split(" ")[0],
+        package=package,
+        voltage=rating,
+        dielectric=dielectric,
+        mpn=mpn,
+        manufacturer=manufacturer,
+        P1=p1,
+        P2=p2,
+        dnp=dnp,
+    )
+
+
+def decouple(name, rail, gnd, bank):
+    """One capacitor group per (value, count) entry of `bank`, named <name>_<value>_<n>."""
+    for value, count in bank:
+        for i in range(count):
+            C(name + "_" + value.replace(".", "R") + "_" + str(i + 1), value, rail, gnd)
+
+
+def ferrite(name, rail, filtered):
+    Component(
+        name=name,
+        symbol=Symbol("../components/BLM18KG121TN1D/BLM18KG121TN1D.kicad_sym"),
+        pins={"IN": rail, "OUT": filtered},
+        prefix="FB",
+        properties={"value": "120R@100MHz 3A"},
+    )
+
+
+def led(name, color, anode, cathode):
+    mpn, manufacturer = {
+        "red": ("KT-0603R", "Hubei KENTO Elec"),
+        "green": ("19-217/G7C-AN1P2/6T", "EVERLIGHT"),
+    }[color]
+    Led(name=name, color=color, package="0603", mpn=mpn, manufacturer=manufacturer, A=anode, K=cathode)
+
+
+def test_point(name, net):
+    TestPoint(name=name, variant="Pad_D1.0mm", P1=net)

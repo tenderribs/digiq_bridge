@@ -6,7 +6,7 @@ vendor = ["code.diode.computer/**"]
 [board]
 name = "digiq_bridge"
 path = "digiq_bridge.zen"
-description = "Replace with concise board description."
+description = "R&S Digital I/Q (LVDS 7:1) to USB 3 bridge: Artix-7 and FX3"
 
 [access]
 allow = ["*"]

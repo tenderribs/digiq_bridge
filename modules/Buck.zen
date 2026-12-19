@@ -1,0 +1,46 @@
+"""TPS62A02 step-down converter. The caller adds bulk output capacitance inside table 9-3 of the data sheet."""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("@stdlib/units.zen", "Resistance", "Voltage")
+load("./Passives.zen", "C", "R")
+
+r_top = config(str, help="Feedback resistor from VOUT to FB")
+r_bottom = config(str, help="Feedback resistor from FB to GND")
+
+VIN = io(Power(voltage="4.4V to 5.5V"), checks=voltage_within("2.5V to 5.5V"))
+VOUT = io(Power)
+GND = io(Ground)
+EN = io(Net)
+PG = io(Net, help="Open drain, high when VOUT is in regulation")
+
+SW = Net("SW")
+FB = Net("FB")
+
+
+def output_range(top, bottom):
+    """VOUT = VFB x (1 + R1 / R2), data sheet equation 2; VFB 591 mV to 609 mV, 1 % resistors."""
+    ratio = float(Resistance(top).value) / float(Resistance(bottom).value)
+    return Voltage(min=0.591 * (1 + ratio * 0.99 / 1.01), max=0.609 * (1 + ratio * 1.01 / 0.99))
+
+
+check(
+    output_range(r_top, r_bottom) in VOUT.voltage,
+    "Buck output " + str(output_range(r_top, r_bottom)) + " exceeds the declared range of " + VOUT.name,
+)
+
+Component(
+    name="BUCK",
+    symbol=Symbol("../components/TPS62A02DRLR/TPS62A02DRLR.kicad_sym"),
+    pins={"VIN": VIN, "GND": GND, "EN": EN, "SW": SW, "FB": FB, "PG": PG},
+)
+Component(
+    name="L",
+    symbol=Symbol("../components/FTC252012S1R0MBCA/FTC252012S1R0MBCA.kicad_sym"),
+    pins={"IN": SW, "OUT": VOUT},
+    prefix="L",
+    properties={"value": "1uH 4.8A"},
+)
+C("C_IN", "10uF", VIN, GND)
+C("C_IN_HF", "100nF", VIN, GND)
+R("R_FB_TOP", r_top, VOUT, FB)
+R("R_FB_BOTTOM", r_bottom, FB, GND)
