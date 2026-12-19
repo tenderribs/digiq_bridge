@@ -1,0 +1,12 @@
+[workspace]
+repository = "github.com/tenderribs/digiq_bridge"
+pcb-version = "0.4"
+vendor = ["code.diode.computer/**"]
+
+[board]
+name = "digiq_bridge"
+path = "digiq_bridge.zen"
+description = "Replace with concise board description."
+
+[access]
+allow = ["*"]

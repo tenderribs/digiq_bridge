@@ -1,0 +1,10 @@
+"""
+digiq_bridge
+"""
+
+Board(
+    name="digiq_bridge",
+    path="eda",
+    layers=4,
+    schematic=True,
+)
