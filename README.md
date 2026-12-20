@@ -3,16 +3,18 @@
 Bridge from a Rohde & Schwarz Digital I/Q output (LVDS 7:1 on a 26-pin MDR connector) to USB 3: an Artix-7 XC7A35T
 deserialises the lanes and an Infineon FX3 streams the samples over USB-C. The requirements are in [spec.md](spec.md).
 
+![System Overview](./docs/system-overview.png)
+
 ## Files
 
-| Path | Contents |
-|---|---|
-| `digiq_bridge.zen` | Top level: rails, buses and the five blocks |
-| `modules/` | One Zener module per block (`Power`, `UsbC`, `DigIqInput`, `Fpga`, `Fx3`) and shared helpers |
-| `components/` | One folder per part: symbol, footprint, 3D model and datasheet. `reference/` holds design guides |
-| `eda/` | KiCad project with the routed board, one schematic sheet per block, and the JLCPCB BOM |
-| `tools/jlc_bom.py` | Writes the LCSC, MPN and manufacturer fields into the schematic, numbers the power symbols and exports the BOM |
-| [`tools/autoroute/`](tools/autoroute/README.md) | The autorouter that routed everything except the LVDS and USB pairs and the supply copper |
+| Path                                            | Contents                                                                                                       |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `digiq_bridge.zen`                              | Top level: rails, buses and the five blocks                                                                    |
+| `modules/`                                      | One Zener module per block (`Power`, `UsbC`, `DigIqInput`, `Fpga`, `Fx3`) and shared helpers                   |
+| `components/`                                   | One folder per part: symbol, footprint, 3D model and datasheet. `reference/` holds design guides               |
+| `eda/`                                          | KiCad project with the routed board, one schematic sheet per block, and the JLCPCB BOM                         |
+| `tools/jlc_bom.py`                              | Writes the LCSC, MPN and manufacturer fields into the schematic, numbers the power symbols and exports the BOM |
+| [`tools/autoroute/`](tools/autoroute/README.md) | The autorouter that routed everything except the LVDS and USB pairs and the supply copper                      |
 
 ## Changing the design
 
@@ -33,12 +35,12 @@ expects different net names.
 
 95 x 60 mm, six layers (JLCPCB stack-up JLC06161H-3313), all parts on the top side.
 
-| Layer | Use |
-|---|---|
+| Layer      | Use                                                    |
+| ---------- | ------------------------------------------------------ |
 | F.Cu, B.Cu | All signals, with GND pour. B.Cu also has the 5 V pour |
-| In1, In4 | Solid GND, the reference for both signal layers |
-| In2 | 3.3 V plane with a 1.8 V island |
-| In3 | 1.0 V, 2.5 V, 1.2 V and VBUS areas, GND elsewhere |
+| In1, In4   | Solid GND, the reference for both signal layers        |
+| In2        | 3.3 V plane with a 1.8 V island                        |
+| In3        | 1.0 V, 2.5 V, 1.2 V and VBUS areas, GND elsewhere      |
 
 LVDS pairs are 0.12 mm wide with a 0.15 mm gap (100 ohm), USB pairs 0.15 mm with a 0.15 mm gap (90 ohm). Ask JLCPCB for
 controlled impedance.
