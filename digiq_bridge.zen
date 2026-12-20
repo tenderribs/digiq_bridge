@@ -1,6 +1,7 @@
 """R&S Digital I/Q (LVDS 7:1) to USB 3 bridge. Requirements: spec.md."""
 
 load("@stdlib/interfaces.zen", "DiffPair", "I2c")
+load("@stdlib/board_config.zen", "BoardConfig", "DesignRules", "Impedance", "NetClass")
 load("modules/Interfaces.zen", "Gpif")
 load("modules/Passives.zen", "set_lcsc")
 
@@ -98,4 +99,53 @@ UsbC(
     OUT3=USBC_OUT3,
 )
 
-Board(name="digiq_bridge", path="eda", layers=4, schematic=True, modifiers=[set_lcsc])
+MountingHole = Module("@stdlib/generics/MountingHole.zen")
+for i in range(4):
+    MountingHole(name="MH" + str(i + 1), diameter="M3", plating="Mechanical")
+
+# JLC06161H-3313: F.Cu and B.Cu are 0.0994 mm (er 4.1) above solid GND planes. The widths come from a 2-D field solver
+# with solder mask: 51 ohm, 92 ohm and 101 ohm. Necks of 0.10/0.10 mm between the BGA balls are 98 ohm.
+Board(
+    name="digiq_bridge",
+    path="eda",
+    layers=6,
+    schematic=True,
+    modifiers=[set_lcsc],
+    config=BoardConfig(
+        design_rules=DesignRules(
+            netclasses=[
+                NetClass(
+                    name="Default",
+                    clearance=0.1,
+                    track_width=0.127,
+                    via_diameter=0.4,
+                    via_drill=0.2,
+                    diff_pair_width=0.15,
+                    diff_pair_gap=0.15,
+                ),
+                NetClass(
+                    name="90Ohm Diff",
+                    clearance=0.1,
+                    track_width=0.15,
+                    via_diameter=0.4,
+                    via_drill=0.2,
+                    diff_pair_width=0.15,
+                    diff_pair_gap=0.15,
+                    color="#00C200FF",
+                    differential_pair_impedance=Impedance(90),
+                ),
+                NetClass(
+                    name="100Ohm Diff",
+                    clearance=0.1,
+                    track_width=0.12,
+                    via_diameter=0.4,
+                    via_drill=0.2,
+                    diff_pair_width=0.12,
+                    diff_pair_gap=0.15,
+                    color="#C2C200FF",
+                    differential_pair_impedance=Impedance(100),
+                ),
+            ],
+        ),
+    ),
+)

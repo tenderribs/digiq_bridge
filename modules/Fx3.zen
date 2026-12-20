@@ -98,16 +98,16 @@ Component(
 # 22 ohm series termination on the GPIF bus (AN70707). Each array holds lines that are neighbours in the layout,
 # with the FX3 ball row L facing FPGA bank 15.
 ARRAYS = [
-    ["DQ18", "DQ21", "DQ29", "DQ19"],
-    ["DQ22", "DQ25", "DQ16", "DQ20"],
-    ["DQ23", "DQ26", "DQ27", "DQ31"],
-    ["DQ17", "DQ24", "A1", "A0"],
-    ["DQ28", "DQ30", "SLWR_N", "SLOE_N"],
-    ["SLRD_N", "DQ2", "SLCS_N", "DQ14"],
-    ["PKTEND_N", "DQ15", "DQ5", "DQ9"],
-    ["DQ7", "DQ4", "DQ1", "DQ13"],
-    ["DQ8", "DQ11", "DQ6", "DQ3"],
-    ["DQ0", "DQ12", "DQ10", None],
+    ["DQ29", "DQ31", "DQ27", "DQ25"],
+    ["DQ30", "DQ21", "DQ18", "DQ16"],
+    ["DQ22", "DQ26", "SLWR_N", "DQ19"],
+    ["DQ23", "SLCS_N", "DQ20", "DQ24"],
+    ["DQ17", "DQ28", "A0", "A1"],
+    ["SLOE_N", "SLRD_N", "DQ14", "DQ13"],
+    ["DQ2", "PKTEND_N", "DQ11", "DQ15"],
+    ["DQ9", "DQ7", "DQ5", "DQ8"],
+    ["DQ4", "DQ6", "DQ1", "DQ12"],
+    ["DQ3", "DQ10", "DQ0", None],
 ]
 for i, lines in enumerate(ARRAYS):
     array = {}

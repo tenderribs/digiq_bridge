@@ -54,29 +54,30 @@ PUDC_B = Net("PUDC_B")
 BUTTON_N = Net("BUTTON_N")
 LED = [Net("LED" + str(i)) for i in range(4)]
 
-# (lane, P ball, N ball) in bank 35. The lanes run top to bottom in the order of the MDR pads, to avoid crossings. Lanes and
-# the polarity inside a pair may be swapped here for the layout; the constraint file must follow. CLK1 must stay on an
-# MRCC or SRCC pair: L11 (E3, D3), L12 (D4, C4), L13 (F5, E5) or L14 (F4, F3).
+# (lane, ball of the P line, ball of the N line) in bank 35. Every pair enters the BGA on the top layer through its own ball
+# channel, without vias. Where the P line is on the N ball of the pair (SDAT0 and SDAT3 to SDAT6) the gateware must invert
+# the lane. Lanes and polarity may be swapped here; the constraint file must follow. CLK1 must stay on an MRCC or SRCC pair:
+# L11 (E3, D3), L12 (D4, C4), L13 (F5, E5) or L14 (F4, F3).
 LVDS = [
-    (SDAT7, "B4", "A3"),
-    (SDAT6, "B2", "A2"),
-    (SDAT5, "C1", "B1"),
-    (SDAT4, "C3", "C2"),
-    (SDAT3, "E2", "D1"),
+    (SDAT7, "A5", "A4"),
+    (SDAT6, "A2", "B2"),
+    (SDAT5, "B1", "C1"),
+    (SDAT4, "C2", "C3"),
+    (SDAT3, "D1", "E2"),
     (CLK1, "F4", "F3"),
     (SDAT2, "G2", "G1"),
     (SDAT1, "H2", "H1"),
-    (SDAT0, "K1", "J1"),
+    (SDAT0, "J1", "K1"),
 ]
 
 # Balls of bank 15, matched to the FX3 ball order to keep the bus free of crossings.
 GPIF_BALLS = {
-    "DQ0": "H11", "DQ1": "F12", "DQ2": "D9", "DQ3": "H12", "DQ4": "F13", "DQ5": "E11", "DQ6": "H13", "DQ7": "F14",
-    "DQ8": "G14", "DQ9": "F15", "DQ10": "J15", "DQ11": "H16", "DQ12": "J16", "DQ13": "G16", "DQ14": "E15",
-    "DQ15": "E12", "DQ16": "B16", "DQ17": "C16", "DQ18": "A15", "DQ19": "A13", "DQ20": "B15", "DQ21": "A14",
-    "DQ22": "A12", "DQ23": "B14", "DQ24": "C12", "DQ25": "A10", "DQ26": "B12", "DQ27": "B11", "DQ28": "C11",
-    "DQ29": "A9", "DQ30": "C9", "DQ31": "B10", "PCLK": "D14", "SLCS_N": "E16", "SLWR_N": "D16", "SLRD_N": "D13",
-    "SLOE_N": "D15", "PKTEND_N": "E13", "A0": "C13", "A1": "C14", "FLAGA": "D11", "FLAGB": "D10",
+    "DQ0": "J15", "DQ1": "G11", "DQ2": "F14", "DQ3": "H11", "DQ4": "G12", "DQ5": "F12", "DQ6": "H13",
+    "DQ7": "H16", "DQ8": "H14", "DQ9": "G14", "DQ10": "J16", "DQ11": "F13", "DQ12": "H12", "DQ13": "E12",
+    "DQ14": "E13", "DQ15": "G15", "DQ16": "B15", "DQ17": "C14", "DQ18": "A15", "DQ19": "C16", "DQ20": "D16",
+    "DQ21": "C11", "DQ22": "A14", "DQ23": "C12", "DQ24": "C13", "DQ25": "A13", "DQ26": "B16", "DQ27": "B11",
+    "DQ28": "D10", "DQ29": "A10", "DQ30": "B12", "DQ31": "A12", "PCLK": "E16", "SLCS_N": "D15", "SLWR_N": "B14",
+    "SLRD_N": "F15", "SLOE_N": "E15", "PKTEND_N": "E11", "A0": "D11", "A1": "D13", "FLAGA": "G16", "FLAGB": "D14",
 }  # fmt: skip
 
 balls = {
@@ -105,9 +106,10 @@ balls = {
     "T5": BUTTON_N,
 }
 for pair, p, n in LVDS:
+    p_ball, n_ball = (p, n) if "P_" in FPGA_IO[p] else (n, p)
     check(
-        FPGA_IO[p].split("P_")[0] == FPGA_IO[n].split("N_")[0] and FPGA_IO[p].endswith("_35"),
-        p + " and " + n + " are not the P and N balls of one pair in bank 35",
+        FPGA_IO[p_ball].split("P_")[0] == FPGA_IO[n_ball].split("N_")[0] and FPGA_IO[p].endswith("_35"),
+        p + " and " + n + " are not the two balls of one pair in bank 35",
     )
     check(pair != CLK1 or "CC_" in FPGA_IO[p], "CLK1 must use a clock-capable pair")
     balls[p] = pair.P

@@ -766,7 +766,7 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
+			(property "Reference" "#PWR0188"
 				(at 0 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1022,7 +1022,7 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
+			(property "Reference" "#PWR0188"
 				(at 0 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1308,16 +1308,16 @@
 		)
 		(uuid "f11be17f-9e56-4bb4-ad00-0bb3811ffc60")
 	)
-	(hierarchical_label "SDAT4.P"
+	(hierarchical_label "SDAT5.N"
 		(shape bidirectional)
-		(at 69.85 71.12 180)
+		(at 92.71 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "053059a0-3df1-4e41-a944-f586005fd76d")
+		(uuid "05afc62a-64f6-55be-8e64-8f2c65ed2299")
 	)
 	(hierarchical_label "CLK1.N"
 		(shape bidirectional)
@@ -1341,16 +1341,16 @@
 		)
 		(uuid "0a97dd6a-956f-479b-9f7c-ee7c67656b13")
 	)
-	(hierarchical_label "SDAT3.P"
+	(hierarchical_label "SDAT4.P"
 		(shape bidirectional)
-		(at 69.85 68.58 180)
+		(at 69.85 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "2473f5ef-2006-4b18-9a22-e8d4cd931b9d")
+		(uuid "0c81f58d-a958-543d-a637-64d4fd8c39a3")
 	)
 	(hierarchical_label "SDAT1.N"
 		(shape bidirectional)
@@ -1374,6 +1374,17 @@
 		)
 		(uuid "2ba0ad52-e218-4469-8e95-5469c1a803aa")
 	)
+	(hierarchical_label "SDAT0.N"
+		(shape bidirectional)
+		(at 92.71 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "48fec354-99ca-5e97-a063-aa2e40e5f79f")
+	)
 	(hierarchical_label "SDAT1.P"
 		(shape bidirectional)
 		(at 69.85 55.88 180)
@@ -1385,6 +1396,17 @@
 		)
 		(uuid "597a3275-4785-4f47-9b5a-d0f22799931c")
 	)
+	(hierarchical_label "SDAT3.N"
+		(shape bidirectional)
+		(at 92.71 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6e39ac94-8b26-5924-a12d-2f350595c69d")
+	)
 	(hierarchical_label "SDAT6.N"
 		(shape bidirectional)
 		(at 92.71 76.2 0)
@@ -1394,29 +1416,7 @@
 			)
 			(justify left)
 		)
-		(uuid "70888923-8e8b-4fda-a806-93ce3976b5e9")
-	)
-	(hierarchical_label "SDAT7.P"
-		(shape bidirectional)
-		(at 69.85 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7f968777-37e2-4815-a176-f5d42a1436e5")
-	)
-	(hierarchical_label "SDAT0.N"
-		(shape bidirectional)
-		(at 92.71 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8a8b0b36-7c90-43ef-ab98-023d64dce1ec")
+		(uuid "76c154a2-51b4-50a4-8432-e80b764529c5")
 	)
 	(hierarchical_label "SDAT2.N"
 		(shape bidirectional)
@@ -1429,6 +1429,28 @@
 		)
 		(uuid "9027a37d-9fab-4ad6-9907-813c88392114")
 	)
+	(hierarchical_label "SDAT7.P"
+		(shape bidirectional)
+		(at 69.85 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "90cfffde-a490-5f38-9e09-a30db4b8e864")
+	)
+	(hierarchical_label "SDAT0.P"
+		(shape bidirectional)
+		(at 69.85 53.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "92575c7b-4ac5-5545-8f52-1f7f39ea8722")
+	)
 	(hierarchical_label "SDAT5.P"
 		(shape bidirectional)
 		(at 69.85 73.66 180)
@@ -1438,18 +1460,7 @@
 			)
 			(justify right)
 		)
-		(uuid "aae62973-d4bd-4326-9947-55c9682654e6")
-	)
-	(hierarchical_label "SDAT4.N"
-		(shape bidirectional)
-		(at 92.71 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b332b2c9-3407-49cd-a2f7-2f24f3706dfa")
+		(uuid "94a1afaf-2a4c-58c2-bb84-f9ed52c3b801")
 	)
 	(hierarchical_label "SDAT6.P"
 		(shape bidirectional)
@@ -1460,7 +1471,40 @@
 			)
 			(justify right)
 		)
-		(uuid "d3285bd0-6b8b-4bb1-a32b-f7c73b5b5720")
+		(uuid "9c5bf631-992e-59f7-81aa-894e12b553fd")
+	)
+	(hierarchical_label "SDAT3.P"
+		(shape bidirectional)
+		(at 69.85 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "af34e547-5b2e-5faa-af62-96dd01ca5a2b")
+	)
+	(hierarchical_label "SDAT7.N"
+		(shape bidirectional)
+		(at 92.71 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b9f960fe-b255-5af3-b126-7115e0c59cd5")
+	)
+	(hierarchical_label "SDAT4.N"
+		(shape bidirectional)
+		(at 92.71 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ce9a82c8-7b29-51c7-b56b-dc5af55be384")
 	)
 	(hierarchical_label "SDAT2.P"
 		(shape bidirectional)
@@ -1473,39 +1517,6 @@
 		)
 		(uuid "d91ea3ce-6222-472d-a04a-80a5ad47655c")
 	)
-	(hierarchical_label "SDAT3.N"
-		(shape bidirectional)
-		(at 92.71 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e33b132e-b91b-4a1d-b912-17edc086bab2")
-	)
-	(hierarchical_label "SDAT7.N"
-		(shape bidirectional)
-		(at 92.71 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e9d810fe-c671-4f42-b18f-e5ced155c88c")
-	)
-	(hierarchical_label "SDAT5.N"
-		(shape bidirectional)
-		(at 92.71 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "eaf3eff9-33b6-4d26-821b-ab7cea74ed4b")
-	)
 	(hierarchical_label "INFO_CLK"
 		(shape bidirectional)
 		(at 193.04 45.72 0)
@@ -1516,17 +1527,6 @@
 			(justify left)
 		)
 		(uuid "ef3dd8c9-3bf3-430c-bf1b-79813456a2cd")
-	)
-	(hierarchical_label "SDAT0.P"
-		(shape bidirectional)
-		(at 69.85 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f6922560-fdc5-4da4-a6b7-0ff67ab36085")
 	)
 	(symbol
 		(lib_id "GND")
@@ -1539,7 +1539,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2330320f-2d1e-4cb2-8fb9-a5189ba92259")
-		(property "Reference" "#PWR2330320f2d1e4cb28fb9a5189ba92259"
+		(property "Reference" "#PWR0003"
 			(at 92.71 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -1610,7 +1610,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWR2330320f2d1e4cb28fb9a5189ba92259")
+					(reference "#PWR0003")
 					(unit 1)
 				)
 			)
@@ -1627,7 +1627,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "242e02c5-8506-402a-a946-13fa4620825c")
-		(property "Reference" "#PWR242e02c58506402aa94613fa4620825c"
+		(property "Reference" "#PWR0004"
 			(at 92.71 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -1698,7 +1698,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWR242e02c58506402aa94613fa4620825c")
+					(reference "#PWR0004")
 					(unit 1)
 				)
 			)
@@ -1715,7 +1715,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "478cf74b-2b48-40da-9df5-4d4b56e19af2")
-		(property "Reference" "#PWR478cf74b2b4840da9df54d4b56e19af2"
+		(property "Reference" "#PWR0005"
 			(at 92.71 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -1786,7 +1786,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWR478cf74b2b4840da9df54d4b56e19af2")
+					(reference "#PWR0005")
 					(unit 1)
 				)
 			)
@@ -2499,7 +2499,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a13c8ee2-577c-4e47-a507-dc69f059a242")
-		(property "Reference" "#PWRa13c8ee2577c4e47a507dc69f059a242"
+		(property "Reference" "#PWR0006"
 			(at 160.02 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -2570,7 +2570,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWRa13c8ee2577c4e47a507dc69f059a242")
+					(reference "#PWR0006")
 					(unit 1)
 				)
 			)
@@ -2587,7 +2587,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b3419a24-cf7d-4f0f-b685-ba54864f7967")
-		(property "Reference" "#PWRb3419a24cf7d4f0fb685ba54864f7967"
+		(property "Reference" "#PWR0007"
 			(at 185.42 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -2658,7 +2658,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWRb3419a24cf7d4f0fb685ba54864f7967")
+					(reference "#PWR0007")
 					(unit 1)
 				)
 			)
@@ -2798,7 +2798,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cbf2b26a-9545-4a37-a1c4-b7442f57c6a8")
-		(property "Reference" "#PWRcbf2b26a95454a37a1c4b7442f57c6a8"
+		(property "Reference" "#PWR0008"
 			(at 187.96 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -2869,7 +2869,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWRcbf2b26a95454a37a1c4b7442f57c6a8")
+					(reference "#PWR0008")
 					(unit 1)
 				)
 			)
@@ -2886,7 +2886,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df5e19ab-c0e8-4feb-9335-a1445dcaf845")
-		(property "Reference" "#PWRdf5e19abc0e84feb9335a1445dcaf845"
+		(property "Reference" "#PWR0009"
 			(at 69.85 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -2957,7 +2957,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWRdf5e19abc0e84feb9335a1445dcaf845")
+					(reference "#PWR0009")
 					(unit 1)
 				)
 			)
@@ -3097,7 +3097,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "eb95853e-4c61-4418-9bca-7e00318e4647")
-		(property "Reference" "#PWReb95853e4c6144189bca7e00318e4647"
+		(property "Reference" "#PWR0010"
 			(at 187.96 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3168,7 +3168,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/a7d3f3c6-731e-5b0d-b21f-f82be3072e48"
-					(reference "#PWReb95853e4c6144189bca7e00318e4647")
+					(reference "#PWR0010")
 					(unit 1)
 				)
 			)

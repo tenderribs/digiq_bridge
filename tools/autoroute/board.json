@@ -1,0 +1,19 @@
+{
+  "origin": [100, 60],
+  "size": [95, 60],
+  "bga": [
+    {"ref": "U2", "first_ball": [26.5, 24.5], "balls": 16, "pitch": 1.0, "neck": [25.9, 23.9, 42.1, 40.1]},
+    {"ref": "U4", "first_ball": [56, 25], "balls": 11, "pitch": 0.8, "neck": [55, 24, 65, 34]}
+  ],
+  "plane_nets": ["GND", "V3P3", "V1P8", "V1P0", "V1P2", "V2P5", "V5", "VBUS"],
+  "wide_nets": ["FX3.V1P2_AVDD", "FX3.V1P2_U3RX", "FX3.V1P2_U3TX"],
+  "pair_clearance": 0.2,
+  "block": [
+    {"for": "J1 body", "layers": "FV", "rect": [0, 9, 7.6, 49]},
+    {"for": "J3 shell", "layers": "FV", "rect": [89.7, 25, 95, 33]},
+    {"for": "Y2 crystal", "layers": "V", "rect": [67.3, 29.2, 71.5, 32.9]},
+    {"for": "U1 flash body", "layers": "FV", "rect": [45.7, 47, 46.8, 52.5]}
+  ],
+  "screw_keepout": 3.2,
+  "tune": {"nets": ["GPIF_", "FX3.FX3_"], "window": 12.7, "clearance": 0.15, "goal": {"PCLK": 25.5}}
+}

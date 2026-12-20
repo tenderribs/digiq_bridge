@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Write LCSC, MPN and Manufacturer fields into the KiCad schematic and export the JLCPCB BOM.
+"""Write LCSC, MPN and Manufacturer fields into the KiCad schematic, number its power symbols and export the JLCPCB BOM.
 
-`pcb apply schematic` does not write these fields itself, but it keeps them once they are there. Run this after
-each `pcb apply schematic`:
+`pcb apply schematic` does not write these fields itself, and it names power symbols with a hash that KiCad reports as
+not annotated when it ends in a letter. It keeps both once they are there. Run this after each `pcb apply schematic`:
 
     python3 tools/jlc_bom.py
 """
@@ -69,7 +69,19 @@ def set_prop(block, name, value):
     return block[:pin] + text + block[pin:]
 
 
+def number_power_symbols():
+    """Replace the hash in each power symbol reference by a number that is unique in the schematic."""
+    sheets = {sheet: sheet.read_text() for sheet in sorted(EDA.glob("*.kicad_sch"))}
+    references = [ref for source in sheets.values() for ref in re.findall(r'\(property "Reference" "(#PWR[^"]*)"', source)]
+    used = {ref for ref in references if re.fullmatch(r"#PWR\d{4}", ref)}
+    free = (ref for ref in (f"#PWR{n:04d}" for n in range(1, 10000)) if ref not in used)
+    number = {ref: next(free) for ref in references if ref not in used}
+    for sheet, source in sheets.items():
+        sheet.write_text(re.sub(r'"(#PWR[^"]*)"', lambda m: f'"{number.get(m[1], m[1])}"', source))
+
+
 def main():
+    number_power_symbols()
     data = parts()
     placed = {}
     for sheet in sorted(EDA.glob("*.kicad_sch")):

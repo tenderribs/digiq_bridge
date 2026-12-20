@@ -532,7 +532,7 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
+			(property "Reference" "#PWR0188"
 				(at 0 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1742,7 +1742,7 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
+			(property "Reference" "#PWR0188"
 				(at 0 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3039,7 +3039,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0106a5c7-207a-4b8e-8348-a8b4e49ebb48")
-		(property "Reference" "#PWR0106a5c7207a4b8e8348a8b4e49ebb48"
+		(property "Reference" "#PWR0120"
 			(at 266.7 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -3110,7 +3110,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR0106a5c7207a4b8e8348a8b4e49ebb48")
+					(reference "#PWR0120")
 					(unit 1)
 				)
 			)
@@ -3127,7 +3127,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "011c5c58-c0f8-453e-a3a9-362acc9e406b")
-		(property "Reference" "#PWR011c5c58c0f8453ea3a9362acc9e406b"
+		(property "Reference" "#PWR0121"
 			(at 104.14 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -3198,7 +3198,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR011c5c58c0f8453ea3a9362acc9e406b")
+					(reference "#PWR0121")
 					(unit 1)
 				)
 			)
@@ -3215,7 +3215,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "04c34cf8-5a08-4874-9247-e75d14bcea82")
-		(property "Reference" "#PWR04c34cf85a0848749247e75d14bcea82"
+		(property "Reference" "#PWR0122"
 			(at 68.58 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -3286,7 +3286,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR04c34cf85a0848749247e75d14bcea82")
+					(reference "#PWR0122")
 					(unit 1)
 				)
 			)
@@ -3303,7 +3303,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "08baf6bc-5057-4262-ae9e-e0566ddb778d")
-		(property "Reference" "#PWR08baf6bc50574262ae9ee0566ddb778d"
+		(property "Reference" "#PWR0123"
 			(at 228.6 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -3374,7 +3374,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR08baf6bc50574262ae9ee0566ddb778d")
+					(reference "#PWR0123")
 					(unit 1)
 				)
 			)
@@ -3641,7 +3641,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "133d5ca9-227e-4c5f-8b61-922c10cca029")
-		(property "Reference" "#PWR133d5ca9227e4c5f8b61922c10cca029"
+		(property "Reference" "#PWR0124"
 			(at 132.08 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -3712,7 +3712,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR133d5ca9227e4c5f8b61922c10cca029")
+					(reference "#PWR0124")
 					(unit 1)
 				)
 			)
@@ -3729,7 +3729,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1501e243-f744-4489-84fe-314293eaf94f")
-		(property "Reference" "#PWR1501e243f744448984fe314293eaf94f"
+		(property "Reference" "#PWR0125"
 			(at 83.82 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -3800,7 +3800,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR1501e243f744448984fe314293eaf94f")
+					(reference "#PWR0125")
 					(unit 1)
 				)
 			)
@@ -3954,7 +3954,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1783434f-1b7c-45b5-a7be-02c9192bf75e")
-		(property "Reference" "#PWR1783434f1b7c45b5a7be02c9192bf75e"
+		(property "Reference" "#PWR0126"
 			(at 30.48 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4025,7 +4025,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR1783434f1b7c45b5a7be02c9192bf75e")
+					(reference "#PWR0126")
 					(unit 1)
 				)
 			)
@@ -4042,7 +4042,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d578667-36f6-4a16-903d-d40e41c431cf")
-		(property "Reference" "#PWR1d57866736f64a16903dd40e41c431cf"
+		(property "Reference" "#PWR0127"
 			(at 101.6 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -4113,7 +4113,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR1d57866736f64a16903dd40e41c431cf")
+					(reference "#PWR0127")
 					(unit 1)
 				)
 			)
@@ -4130,7 +4130,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1e3edd1d-f2e5-4ba7-a136-bd748530f7a0")
-		(property "Reference" "#PWR1e3edd1df2e54ba7a136bd748530f7a0"
+		(property "Reference" "#PWR0128"
 			(at 167.64 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -4201,7 +4201,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR1e3edd1df2e54ba7a136bd748530f7a0")
+					(reference "#PWR0128")
 					(unit 1)
 				)
 			)
@@ -4343,7 +4343,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "23351577-c3ac-4b94-92bf-08946857f176")
-		(property "Reference" "#PWR23351577c3ac4b9492bf08946857f176"
+		(property "Reference" "#PWR0129"
 			(at 307.34 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -4414,7 +4414,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR23351577c3ac4b9492bf08946857f176")
+					(reference "#PWR0129")
 					(unit 1)
 				)
 			)
@@ -4431,7 +4431,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "257a08ac-42a0-4e5c-bc3d-25d01330df50")
-		(property "Reference" "#PWR257a08ac42a04e5cbc3d25d01330df50"
+		(property "Reference" "#PWR0130"
 			(at 233.68 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -4502,7 +4502,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR257a08ac42a04e5cbc3d25d01330df50")
+					(reference "#PWR0130")
 					(unit 1)
 				)
 			)
@@ -4733,7 +4733,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2699dd04-6f0e-4062-ad0b-57616180f9d1")
-		(property "Reference" "#PWR2699dd046f0e4062ad0b57616180f9d1"
+		(property "Reference" "#PWR0131"
 			(at 342.9 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4804,7 +4804,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR2699dd046f0e4062ad0b57616180f9d1")
+					(reference "#PWR0131")
 					(unit 1)
 				)
 			)
@@ -4821,7 +4821,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2a01631b-eb63-49c3-819d-e667e0496964")
-		(property "Reference" "#PWR2a01631beb6349c3819de667e0496964"
+		(property "Reference" "#PWR0132"
 			(at 271.78 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -4892,7 +4892,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR2a01631beb6349c3819de667e0496964")
+					(reference "#PWR0132")
 					(unit 1)
 				)
 			)
@@ -5171,7 +5171,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "307980a8-94c9-43df-a790-e8cf067ec87b")
-		(property "Reference" "#PWR307980a894c943dfa790e8cf067ec87b"
+		(property "Reference" "#PWR0133"
 			(at 248.92 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -5242,7 +5242,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR307980a894c943dfa790e8cf067ec87b")
+					(reference "#PWR0133")
 					(unit 1)
 				)
 			)
@@ -5518,7 +5518,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "39ea2580-e477-4431-bf0b-df3aa6521127")
-		(property "Reference" "#PWR39ea2580e4774431bf0bdf3aa6521127"
+		(property "Reference" "#PWR0134"
 			(at 154.94 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -5589,7 +5589,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR39ea2580e4774431bf0bdf3aa6521127")
+					(reference "#PWR0134")
 					(unit 1)
 				)
 			)
@@ -5784,7 +5784,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3f58546b-b613-42f2-9ad8-ef7d02a465ce")
-		(property "Reference" "#PWR3f58546bb61342f29ad8ef7d02a465ce"
+		(property "Reference" "#PWR0135"
 			(at 228.6 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5855,7 +5855,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR3f58546bb61342f29ad8ef7d02a465ce")
+					(reference "#PWR0135")
 					(unit 1)
 				)
 			)
@@ -6598,7 +6598,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f695276-db95-445f-b6a7-65648aa3bff7")
-		(property "Reference" "#PWR4f695276db95445fb6a765648aa3bff7"
+		(property "Reference" "#PWR0136"
 			(at 60.96 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6669,7 +6669,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR4f695276db95445fb6a765648aa3bff7")
+					(reference "#PWR0136")
 					(unit 1)
 				)
 			)
@@ -6809,7 +6809,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "526c4342-282b-4134-9aaa-9ad7ab10cc08")
-		(property "Reference" "#PWR526c4342282b41349aaa9ad7ab10cc08"
+		(property "Reference" "#PWR0137"
 			(at 264.16 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -6880,7 +6880,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR526c4342282b41349aaa9ad7ab10cc08")
+					(reference "#PWR0137")
 					(unit 1)
 				)
 			)
@@ -6897,7 +6897,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "57e87fff-1a50-479b-b812-45b3e2603c86")
-		(property "Reference" "#PWR57e87fff1a50479bb81245b3e2603c86"
+		(property "Reference" "#PWR0138"
 			(at 360.68 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -6968,7 +6968,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR57e87fff1a50479bb81245b3e2603c86")
+					(reference "#PWR0138")
 					(unit 1)
 				)
 			)
@@ -6985,7 +6985,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "594d38f6-fa4e-40e3-b86c-8cd610e4fac0")
-		(property "Reference" "#PWR594d38f6fa4e40e3b86c8cd610e4fac0"
+		(property "Reference" "#PWR0139"
 			(at 307.34 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -7056,7 +7056,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR594d38f6fa4e40e3b86c8cd610e4fac0")
+					(reference "#PWR0139")
 					(unit 1)
 				)
 			)
@@ -7073,7 +7073,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5a91ff10-aead-432d-8874-b5a9eab1df0b")
-		(property "Reference" "#PWR5a91ff10aead432d8874b5a9eab1df0b"
+		(property "Reference" "#PWR0140"
 			(at 266.7 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -7144,7 +7144,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR5a91ff10aead432d8874b5a9eab1df0b")
+					(reference "#PWR0140")
 					(unit 1)
 				)
 			)
@@ -7161,7 +7161,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5bbf5b5e-1a72-4baa-af34-44ab838de658")
-		(property "Reference" "#PWR5bbf5b5e1a724baaaf3444ab838de658"
+		(property "Reference" "#PWR0141"
 			(at 101.6 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -7232,7 +7232,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR5bbf5b5e1a724baaaf3444ab838de658")
+					(reference "#PWR0141")
 					(unit 1)
 				)
 			)
@@ -7374,7 +7374,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5c771b2e-2b1b-4628-aa7d-b54cd9cc2777")
-		(property "Reference" "#PWR5c771b2e2b1b4628aa7db54cd9cc2777"
+		(property "Reference" "#PWR0142"
 			(at 248.92 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -7445,7 +7445,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR5c771b2e2b1b4628aa7db54cd9cc2777")
+					(reference "#PWR0142")
 					(unit 1)
 				)
 			)
@@ -7462,7 +7462,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5e2e0429-412e-4a49-9dca-a36ebcbd641d")
-		(property "Reference" "#PWR5e2e0429412e4a499dcaa36ebcbd641d"
+		(property "Reference" "#PWR0143"
 			(at 210.82 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7533,7 +7533,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR5e2e0429412e4a499dcaa36ebcbd641d")
+					(reference "#PWR0143")
 					(unit 1)
 				)
 			)
@@ -7550,7 +7550,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "62a4e0a8-aadf-4378-a34d-b4c71f487013")
-		(property "Reference" "#PWR62a4e0a8aadf4378a34db4c71f487013"
+		(property "Reference" "#PWR0144"
 			(at 373.38 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -7621,7 +7621,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR62a4e0a8aadf4378a34db4c71f487013")
+					(reference "#PWR0144")
 					(unit 1)
 				)
 			)
@@ -7638,7 +7638,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "638b3cdf-a737-4970-9ea1-22752d46d2d1")
-		(property "Reference" "#PWR638b3cdfa73749709ea122752d46d2d1"
+		(property "Reference" "#PWR0145"
 			(at 35.56 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -7709,7 +7709,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR638b3cdfa73749709ea122752d46d2d1")
+					(reference "#PWR0145")
 					(unit 1)
 				)
 			)
@@ -7815,7 +7815,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "66dee9b1-24ad-4054-a45a-cd087926af74")
-		(property "Reference" "#PWR66dee9b124ad4054a45acd087926af74"
+		(property "Reference" "#PWR0146"
 			(at 358.14 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -7886,7 +7886,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR66dee9b124ad4054a45acd087926af74")
+					(reference "#PWR0146")
 					(unit 1)
 				)
 			)
@@ -7903,7 +7903,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6b9695b9-06d2-45ba-8ed3-15b4899043e2")
-		(property "Reference" "#PWR6b9695b906d245ba8ed315b4899043e2"
+		(property "Reference" "#PWR0147"
 			(at 327.66 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -7974,7 +7974,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR6b9695b906d245ba8ed315b4899043e2")
+					(reference "#PWR0147")
 					(unit 1)
 				)
 			)
@@ -7991,7 +7991,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6c903fab-377b-41ed-a239-e4148bc791e5")
-		(property "Reference" "#PWR6c903fab377b41eda239e4148bc791e5"
+		(property "Reference" "#PWR0148"
 			(at 40.64 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -8062,7 +8062,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR6c903fab377b41eda239e4148bc791e5")
+					(reference "#PWR0148")
 					(unit 1)
 				)
 			)
@@ -8079,7 +8079,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "71d2b302-8583-452f-b4ee-1ba901e730ef")
-		(property "Reference" "#PWR71d2b3028583452fb4ee1ba901e730ef"
+		(property "Reference" "#PWR0149"
 			(at 83.82 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -8150,7 +8150,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR71d2b3028583452fb4ee1ba901e730ef")
+					(reference "#PWR0149")
 					(unit 1)
 				)
 			)
@@ -8415,7 +8415,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "78b4c5cc-4a89-4d1d-97f2-1f5a3bbcd704")
-		(property "Reference" "#PWR78b4c5cc4a894d1d97f21f5a3bbcd704"
+		(property "Reference" "#PWR0150"
 			(at 187.96 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -8486,7 +8486,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR78b4c5cc4a894d1d97f21f5a3bbcd704")
+					(reference "#PWR0150")
 					(unit 1)
 				)
 			)
@@ -8503,7 +8503,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "792d9be7-6bf9-4af2-a062-6125ddaeef3f")
-		(property "Reference" "#PWR792d9be76bf94af2a0626125ddaeef3f"
+		(property "Reference" "#PWR0151"
 			(at 40.64 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8574,7 +8574,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR792d9be76bf94af2a0626125ddaeef3f")
+					(reference "#PWR0151")
 					(unit 1)
 				)
 			)
@@ -8591,7 +8591,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "797caabc-0601-4b3e-b955-803eaa9d9c95")
-		(property "Reference" "#PWR797caabc06014b3eb955803eaa9d9c95"
+		(property "Reference" "#PWR0152"
 			(at 134.62 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -8662,7 +8662,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR797caabc06014b3eb955803eaa9d9c95")
+					(reference "#PWR0152")
 					(unit 1)
 				)
 			)
@@ -9141,7 +9141,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7e4228fc-501e-416b-bfdd-f8b907a79476")
-		(property "Reference" "#PWR7e4228fc501e416bbfddf8b907a79476"
+		(property "Reference" "#PWR0153"
 			(at 358.14 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -9212,7 +9212,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR7e4228fc501e416bbfddf8b907a79476")
+					(reference "#PWR0153")
 					(unit 1)
 				)
 			)
@@ -9725,7 +9725,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "89c69139-1946-4247-bec2-74b8a8f805df")
-		(property "Reference" "#PWR89c6913919464247bec274b8a8f805df"
+		(property "Reference" "#PWR0154"
 			(at 68.58 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -9796,7 +9796,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR89c6913919464247bec274b8a8f805df")
+					(reference "#PWR0154")
 					(unit 1)
 				)
 			)
@@ -9938,7 +9938,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8b581104-259b-4029-b068-0c778c1a9396")
-		(property "Reference" "#PWR8b581104259b4029b0680c778c1a9396"
+		(property "Reference" "#PWR0155"
 			(at 40.64 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -10009,7 +10009,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR8b581104259b4029b0680c778c1a9396")
+					(reference "#PWR0155")
 					(unit 1)
 				)
 			)
@@ -10365,7 +10365,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d9dd63c-872b-453c-80b0-db5b78ec18d4")
-		(property "Reference" "#PWR8d9dd63c872b453c80b0db5b78ec18d4"
+		(property "Reference" "#PWR0156"
 			(at 30.48 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -10436,7 +10436,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR8d9dd63c872b453c80b0db5b78ec18d4")
+					(reference "#PWR0156")
 					(unit 1)
 				)
 			)
@@ -10453,7 +10453,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e94a9e7-827f-4ee3-b409-f573e7a16a0b")
-		(property "Reference" "#PWR8e94a9e7827f4ee3b409f573e7a16a0b"
+		(property "Reference" "#PWR0157"
 			(at 375.92 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -10524,7 +10524,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR8e94a9e7827f4ee3b409f573e7a16a0b")
+					(reference "#PWR0157")
 					(unit 1)
 				)
 			)
@@ -10541,7 +10541,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f2bce35-08d7-46d2-9dce-75365a332f30")
-		(property "Reference" "#PWR8f2bce3508d746d29dce75365a332f30"
+		(property "Reference" "#PWR0158"
 			(at 132.08 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10612,7 +10612,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR8f2bce3508d746d29dce75365a332f30")
+					(reference "#PWR0158")
 					(unit 1)
 				)
 			)
@@ -10629,7 +10629,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "97a887ae-2d5d-4386-8a3c-7d007aee1d85")
-		(property "Reference" "#PWR97a887ae2d5d43868a3c7d007aee1d85"
+		(property "Reference" "#PWR0159"
 			(at 228.6 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -10700,7 +10700,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR97a887ae2d5d43868a3c7d007aee1d85")
+					(reference "#PWR0159")
 					(unit 1)
 				)
 			)
@@ -10717,7 +10717,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9c69bd85-ea3d-4311-8828-bd648eed209e")
-		(property "Reference" "#PWR9c69bd85ea3d43118828bd648eed209e"
+		(property "Reference" "#PWR0160"
 			(at 180.34 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -10788,7 +10788,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWR9c69bd85ea3d43118828bd648eed209e")
+					(reference "#PWR0160")
 					(unit 1)
 				)
 			)
@@ -11055,7 +11055,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a317f7a2-e7a3-4c10-b487-9c2e7c4ba354")
-		(property "Reference" "#PWRa317f7a2e7a34c10b4879c2e7c4ba354"
+		(property "Reference" "#PWR0161"
 			(at 210.82 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -11126,7 +11126,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRa317f7a2e7a34c10b4879c2e7c4ba354")
+					(reference "#PWR0161")
 					(unit 1)
 				)
 			)
@@ -11393,7 +11393,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a54477a4-f227-4a8b-b556-8183727bcb7f")
-		(property "Reference" "#PWRa54477a4f2274a8bb5568183727bcb7f"
+		(property "Reference" "#PWR0162"
 			(at 200.66 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -11464,7 +11464,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRa54477a4f2274a8bb5568183727bcb7f")
+					(reference "#PWR0162")
 					(unit 1)
 				)
 			)
@@ -11481,7 +11481,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a67a6c06-fe30-4bb6-8868-de7c0df4b4b1")
-		(property "Reference" "#PWRa67a6c06fe304bb68868de7c0df4b4b1"
+		(property "Reference" "#PWR0163"
 			(at 172.72 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -11552,7 +11552,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRa67a6c06fe304bb68868de7c0df4b4b1")
+					(reference "#PWR0163")
 					(unit 1)
 				)
 			)
@@ -11569,7 +11569,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a6d4884f-f2a2-4b73-9626-de03f4cb6c13")
-		(property "Reference" "#PWRa6d4884ff2a24b739626de03f4cb6c13"
+		(property "Reference" "#PWR0164"
 			(at 264.16 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -11640,7 +11640,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRa6d4884ff2a24b739626de03f4cb6c13")
+					(reference "#PWR0164")
 					(unit 1)
 				)
 			)
@@ -11782,7 +11782,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a91dc07c-1f24-4566-8592-d49c1fc3d8a7")
-		(property "Reference" "#PWRa91dc07c1f2445668592d49c1fc3d8a7"
+		(property "Reference" "#PWR0165"
 			(at 172.72 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -11853,7 +11853,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRa91dc07c1f2445668592d49c1fc3d8a7")
+					(reference "#PWR0165")
 					(unit 1)
 				)
 			)
@@ -11995,7 +11995,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ab9623bc-6f9c-4fa7-baa9-29c090cd29c2")
-		(property "Reference" "#PWRab9623bc6f9c4fa7baa929c090cd29c2"
+		(property "Reference" "#PWR0166"
 			(at 342.9 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -12066,7 +12066,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRab9623bc6f9c4fa7baa929c090cd29c2")
+					(reference "#PWR0166")
 					(unit 1)
 				)
 			)
@@ -12456,7 +12456,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ad5d32eb-9d42-4c04-ba47-9544e30defc1")
-		(property "Reference" "#PWRad5d32eb9d424c04ba479544e30defc1"
+		(property "Reference" "#PWR0167"
 			(at 40.64 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -12527,7 +12527,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRad5d32eb9d424c04ba479544e30defc1")
+					(reference "#PWR0167")
 					(unit 1)
 				)
 			)
@@ -12544,7 +12544,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b027f5bd-def7-406f-81f5-d2c4d36003cb")
-		(property "Reference" "#PWRb027f5bddef7406f81f5d2c4d36003cb"
+		(property "Reference" "#PWR0168"
 			(at 327.66 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -12615,7 +12615,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRb027f5bddef7406f81f5d2c4d36003cb")
+					(reference "#PWR0168")
 					(unit 1)
 				)
 			)
@@ -12632,7 +12632,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b8e5775a-8685-4e42-a7bd-1469077d7d05")
-		(property "Reference" "#PWRb8e5775a86854e42a7bd1469077d7d05"
+		(property "Reference" "#PWR0169"
 			(at 50.8 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -12703,7 +12703,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRb8e5775a86854e42a7bd1469077d7d05")
+					(reference "#PWR0169")
 					(unit 1)
 				)
 			)
@@ -12720,7 +12720,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b9a41e6d-ec17-4314-a6dd-560c8dbcc51b")
-		(property "Reference" "#PWRb9a41e6dec174314a6dd560c8dbcc51b"
+		(property "Reference" "#PWR0170"
 			(at 157.48 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -12791,7 +12791,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRb9a41e6dec174314a6dd560c8dbcc51b")
+					(reference "#PWR0170")
 					(unit 1)
 				)
 			)
@@ -12808,7 +12808,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bd3163e9-5c28-429c-8092-b19d34c4b293")
-		(property "Reference" "#PWRbd3163e95c28429c8092b19d34c4b293"
+		(property "Reference" "#PWR0171"
 			(at 375.92 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -12879,7 +12879,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRbd3163e95c28429c8092b19d34c4b293")
+					(reference "#PWR0171")
 					(unit 1)
 				)
 			)
@@ -12896,7 +12896,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c0f4cc0b-0f69-465d-b1f4-6cfaf4a6869b")
-		(property "Reference" "#PWRc0f4cc0b0f69465db1f46cfaf4a6869b"
+		(property "Reference" "#PWR0172"
 			(at 200.66 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -12967,7 +12967,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRc0f4cc0b0f69465db1f46cfaf4a6869b")
+					(reference "#PWR0172")
 					(unit 1)
 				)
 			)
@@ -13213,7 +13213,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c3dbfa57-4f5a-4979-bb6a-249c30406af8")
-		(property "Reference" "#PWRc3dbfa574f5a4979bb6a249c30406af8"
+		(property "Reference" "#PWR0173"
 			(at 340.36 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -13284,7 +13284,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRc3dbfa574f5a4979bb6a249c30406af8")
+					(reference "#PWR0173")
 					(unit 1)
 				)
 			)
@@ -13390,7 +13390,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cbff61af-8cbf-41f3-9549-e385c8087a79")
-		(property "Reference" "#PWRcbff61af8cbf41f39549e385c8087a79"
+		(property "Reference" "#PWR0174"
 			(at 157.48 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -13461,7 +13461,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRcbff61af8cbf41f39549e385c8087a79")
+					(reference "#PWR0174")
 					(unit 1)
 				)
 			)
@@ -13478,7 +13478,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cc1f842f-7c82-4999-bb5a-ba3dbd71cfb0")
-		(property "Reference" "#PWRcc1f842f7c824999bb5aba3dbd71cfb0"
+		(property "Reference" "#PWR0175"
 			(at 60.96 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -13549,7 +13549,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRcc1f842f7c824999bb5aba3dbd71cfb0")
+					(reference "#PWR0175")
 					(unit 1)
 				)
 			)
@@ -14155,7 +14155,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d6e4b025-46ae-4e2c-9cab-411b2e43e2b1")
-		(property "Reference" "#PWRd6e4b02546ae4e2c9cab411b2e43e2b1"
+		(property "Reference" "#PWR0176"
 			(at 35.56 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -14226,7 +14226,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRd6e4b02546ae4e2c9cab411b2e43e2b1")
+					(reference "#PWR0176")
 					(unit 1)
 				)
 			)
@@ -14243,7 +14243,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d80b0e11-ab05-4ec5-9dcb-3d61c5ad87c8")
-		(property "Reference" "#PWRd80b0e11ab054ec59dcb3d61c5ad87c8"
+		(property "Reference" "#PWR0177"
 			(at 200.66 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -14314,7 +14314,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRd80b0e11ab054ec59dcb3d61c5ad87c8")
+					(reference "#PWR0177")
 					(unit 1)
 				)
 			)
@@ -14331,7 +14331,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d85b4f3f-9f41-4cc3-8d83-54650a822b76")
-		(property "Reference" "#PWRd85b4f3f9f414cc38d8354650a822b76"
+		(property "Reference" "#PWR0178"
 			(at 152.4 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -14402,7 +14402,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRd85b4f3f9f414cc38d8354650a822b76")
+					(reference "#PWR0178")
 					(unit 1)
 				)
 			)
@@ -14669,7 +14669,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de09a14e-af0e-4e6a-8ead-0030d94cb81d")
-		(property "Reference" "#PWRde09a14eaf0e4e6a8ead0030d94cb81d"
+		(property "Reference" "#PWR0179"
 			(at 154.94 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -14740,7 +14740,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRde09a14eaf0e4e6a8ead0030d94cb81d")
+					(reference "#PWR0179")
 					(unit 1)
 				)
 			)
@@ -15007,7 +15007,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e34acb54-8ff6-4e58-8beb-971c0191489d")
-		(property "Reference" "#PWRe34acb548ff64e588beb971c0191489d"
+		(property "Reference" "#PWR0180"
 			(at 187.96 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -15078,7 +15078,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRe34acb548ff64e588beb971c0191489d")
+					(reference "#PWR0180")
 					(unit 1)
 				)
 			)
@@ -15220,7 +15220,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e4bba2ee-c085-4486-a3ff-c399de1c5e94")
-		(property "Reference" "#PWRe4bba2eec0854486a3ffc399de1c5e94"
+		(property "Reference" "#PWR0181"
 			(at 271.78 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -15291,7 +15291,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRe4bba2eec0854486a3ffc399de1c5e94")
+					(reference "#PWR0181")
 					(unit 1)
 				)
 			)
@@ -15433,7 +15433,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e8da9235-fe32-4c1c-9984-917f106ef602")
-		(property "Reference" "#PWRe8da9235fe324c1c9984917f106ef602"
+		(property "Reference" "#PWR0182"
 			(at 134.62 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -15504,7 +15504,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRe8da9235fe324c1c9984917f106ef602")
+					(reference "#PWR0182")
 					(unit 1)
 				)
 			)
@@ -15521,7 +15521,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e9223789-b316-48ea-8c97-10fef1d7912b")
-		(property "Reference" "#PWRe9223789b31648ea8c9710fef1d7912b"
+		(property "Reference" "#PWR0183"
 			(at 228.6 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -15592,7 +15592,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRe9223789b31648ea8c9710fef1d7912b")
+					(reference "#PWR0183")
 					(unit 1)
 				)
 			)
@@ -15823,7 +15823,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f706e017-7837-43ce-99a5-8c500f06c2c4")
-		(property "Reference" "#PWRf706e017783743ce99a58c500f06c2c4"
+		(property "Reference" "#PWR0184"
 			(at 104.14 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15894,7 +15894,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRf706e017783743ce99a58c500f06c2c4")
+					(reference "#PWR0184")
 					(unit 1)
 				)
 			)
@@ -15911,7 +15911,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f71ba425-f663-4edb-98ba-1ca6ec71fb30")
-		(property "Reference" "#PWRf71ba425f6634edb98ba1ca6ec71fb30"
+		(property "Reference" "#PWR0185"
 			(at 50.8 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -15982,7 +15982,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRf71ba425f6634edb98ba1ca6ec71fb30")
+					(reference "#PWR0185")
 					(unit 1)
 				)
 			)
@@ -15999,7 +15999,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fa53fb08-b846-48f4-ae8f-69d765c48f42")
-		(property "Reference" "#PWRfa53fb08b84648f4ae8f69d765c48f42"
+		(property "Reference" "#PWR0186"
 			(at 360.68 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -16070,7 +16070,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/3a0aff6e-bc63-592e-ab3f-c262b68a4548"
-					(reference "#PWRfa53fb08b84648f4ae8f69d765c48f42")
+					(reference "#PWR0186")
 					(unit 1)
 				)
 			)

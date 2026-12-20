@@ -1,0 +1,10 @@
+(version 1)
+
+# The USB-C shell tabs of J3 sit in L-shaped plated holes (JAE drawing).
+# Each is drawn as two overlapping oval slots. KiCad measures the ring of every slot
+# on its own, so the overlap reads as 0 mm. The ring around the combined hole is
+# 0.2 mm or more everywhere.
+(rule "USB-C L-shaped shell holes"
+  (condition "A.Reference == 'J3' && A.Pad_Number == 'SH'")
+  (severity ignore)
+  (constraint annular_width (min 0mm)))
