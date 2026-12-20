@@ -47,9 +47,8 @@ controlled impedance.
 
 ## Verification
 
-The design was checked against the specification and the manufacturers' documents. Results, open items and the next layout
-steps are in [VERIFICATION.md](VERIFICATION.md). The schematic passes. The PCB file still has to be updated with the
-parts that were changed during the checks.
+The design was checked against the specification and the manufacturers' documents. Results and open items are in
+[VERIFICATION.md](VERIFICATION.md). The schematic and the PCB layout pass. Some checks before ordering are still open.
 
 - **Pin numbers:** every FPGA and FX3 ball in the symbols was compared with AMD's and Infineon's pin lists.
 - **FPGA I/O:** a test design that uses all 80 connected I/Os was built in Vivado and simulated with data at full rate. Its
