@@ -116,7 +116,7 @@ To repeat the check after a pin swap, run `RTL/run.sh`.
 **Not covered:**
 
 - FX3 to FPGA timing, and the sampling point of the LVDS lanes
-- Signal integrity and trace lengths. The timing allows 0.3 ns of mismatch on the GPIF bus.
+- Signal integrity. The timing allows 0.3 ns of mismatch on the GPIF bus. The routed lines stay within 0.11 ns ([changes after the review](#changes-after-the-layout-review)).
 - The bit order inside a lane, the behaviour of the FX3, and JTAG
 
 ## 3. FPGA configuration straps and pull-ups
@@ -374,7 +374,8 @@ The converter efficiencies used are 80 % to 90 %, slightly below TI's typical cu
 - [ ] Compare the footprint of J3 with JAE drawing SJ115946.
 - [ ] Answer the open questions in [spec.md](spec.md), above all whether the MDR cable is wired pin to pin.
 - [ ] Settle the LCSC number of the TPD4E05U06DQAR: C920310 in the specification, C138714 in the [BOM](eda/digiq_bridge_jlc_bom.csv).
-- [ ] Export the production files again. Check that they list TPS62085RLTR, TPS259531DSGR, L327S192F11L and 12 pF.
+- [ ] Export the production files again. **The files in `eda/production/` (2026-12-20, 11:04) are out of date:** they are older than the [last layout changes](#changes-after-the-layout-review), so C45, SW1 and SW2 are at their old positions, and the BOM lists five parts that are not fitted (U3, R29, R31, R33, R34).
+- [ ] Check the new files: they list TPS62085RLTR, TPS259531DSGR, L327S192F11L and 12 pF, and the five parts are in neither the BOM nor `positions.csv`. Upload [digiq_bridge_jlc_bom.csv](eda/digiq_bridge_jlc_bom.csv) as the BOM, because `bom.csv` has no LCSC numbers.
 - [ ] Check the stock again. On 2026-12-20 JLCPCB had about 600 TPS259531DSGR, 2500 TPS62085RLTR and 2800 L327S192F11L.
 
 **On the first board**
@@ -459,6 +460,30 @@ Distances between the pad edges:
 | R50 to ILM        | 0.5 mm   |
 | C80 to dVdt       | 0.6 mm   |
 
+### Changes after the layout review
+
+The layout was [reviewed](docs/layout-review/REVIEW.md) on the same day, and the findings were fixed on the 95 x 60 mm board. The state of each item is in the [handover](docs/layout-review/HANDOVER.md#status).
+
+| Finding                       | Change                                                                                                                                   | Before                                                  | After                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------- |
+| F-01 VBUS at J3               | Two more vias, 0.25 mm tracks, larger VBUS area on In3. Calculated at 1.4 A.                                                             | 1.03 A in one via, 5.6 A/mm on F.Cu                     | 0.51 A, 2.8 A/mm                                   |
+| F-02 GND vias                 | 20 more next to layer changes                                                                                                            | 159 of 293 signal vias further than 1 mm from a GND via | 134 of 293                                         |
+| F-05 Corners in TX2 and USB_D | 45° pieces instead of two 58° corners                                                                                                    | Length difference 0.000 mm and 0.001 mm                 | 0.012 mm and 0.112 mm. Limits: 0.12 mm and 1.25 mm |
+| F-06 Screws of J1             | No GND pour on the back around the two screws                                                                                            | GND 2.5 mm from the hole centre                         | 3.5 mm                                             |
+| F-07 C45                      | Moved to pin 8 of U3                                                                                                                     | 6.7 mm between pad centres                              | 1.3 mm                                             |
+| F-08 Silkscreen               | Function names at the test points, LEDs, buttons and connectors. Board name and revision. SW1 and SW2 moved down by 0.5 mm to make room. | References only                                         | Names                                              |
+| F-09 Doubled tracks           | Two V5 tracks and one GND track inside longer ones removed                                                                               | 3                                                       | 0                                                  |
+
+- **Design rules:** 0 violations and 0 unconnected items, zones filled. KiCad reports the same parity messages as before.
+- **Netlist:** 1016 pins compared, no differences.
+- **Lengths:** LVDS, USB and GPIF are unchanged except for the two corners of F-05. The GPIF lines are 23.1 mm to 43.2 mm long, and the largest difference to PCLK is 17.6 mm, about 0.11 ns.
+- **`pcb apply layout`**, tested on a copy: leaves the board file unchanged.
+- **GND via at RX1:** 1.50 mm from RX1_P and 1.87 mm from RX1_N. No legal place is more than 0.04 mm closer. The place proposed in the review was only 0.05 mm from a shell slot of J3, which KiCad's rules do not check.
+
+**Still open:** the footprint of J3 and the new production files, both under [before ordering](#open-items-outside-the-layout). The revision text "rev A 2026-12" is a proposal.
+
+**Size:** a version with 95 x 55 mm was tried and dropped. The board stays at 95 x 60 mm.
+
 ### Optional improvements
 
 - **C42 and C51 were not moved.** The free places nearer to the FX3 need new routing next to the SuperSpeed vias and the crystal, for 1 mm to 2 mm less distance.
@@ -466,6 +491,6 @@ Distances between the pad edges:
 
 ### For later layout changes
 
-- **Do not move or reroute** the LVDS pairs, the USB pairs or the GPIF bus. Checks 1 to 5 were made on this routing.
+- **Do not move or reroute** the LVDS pairs, the USB pairs or the GPIF bus. Checks 1 to 5 were made on this routing, apart from the two corners of F-05.
 - **Change connections only in the `.zen` files**, never in KiCad.
 - **Copper for the supplies:** size VBUS and V5 for 1.5 A, because U10 limits only at about 1.4 A. The 1.2 V rail carries about 1.1 A for 10 µs when the FX3 starts USB 3.
