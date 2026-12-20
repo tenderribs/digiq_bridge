@@ -35,6 +35,14 @@ expects different net names.
 
 95 x 60 mm, six layers (JLCPCB stack-up JLC06161H-3313), all parts on the top side.
 
+| Top                                 | Bottom                                    |
+| ----------------------------------- | ----------------------------------------- |
+| ![PCB top side](./docs/pcb-top.png) | ![PCB bottom side](./docs/pcb-bottom.png) |
+
+| F.Cu                                         | B.Cu, seen through the board from the top  |
+| -------------------------------------------- | ------------------------------------------ |
+| ![Front copper](./docs/pcb-copper-front.png) | ![Back copper](./docs/pcb-copper-back.png) |
+
 | Layer      | Use                                                    |
 | ---------- | ------------------------------------------------------ |
 | F.Cu, B.Cu | All signals, with GND pour. B.Cu also has the 5 V pour |
