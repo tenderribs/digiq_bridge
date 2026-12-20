@@ -1,4 +1,4 @@
-"""TPS62A02 step-down converter. The caller adds bulk output capacitance inside table 9-3 of the data sheet."""
+"""TPS62085 step-down converter. The caller adds bulk output capacitance inside table 9-3 of the data sheet: up to 150 uF."""
 
 load("@stdlib/checks.zen", "voltage_within")
 load("@stdlib/units.zen", "Resistance", "Voltage")
@@ -7,7 +7,7 @@ load("./Passives.zen", "C", "R")
 r_top = config(str, help="Feedback resistor from VOUT to FB")
 r_bottom = config(str, help="Feedback resistor from FB to GND")
 
-VIN = io(Power(voltage="4.4V to 5.5V"), checks=voltage_within("2.5V to 5.5V"))
+VIN = io(Power(voltage="4.4V to 5.5V"), checks=voltage_within("2.5V to 6V"))
 VOUT = io(Power)
 GND = io(Ground)
 EN = io(Net)
@@ -18,9 +18,9 @@ FB = Net("FB")
 
 
 def output_range(top, bottom):
-    """VOUT = VFB x (1 + R1 / R2), data sheet equation 2; VFB 591 mV to 609 mV, 1 % resistors."""
+    """VOUT = VFB x (1 + R1 / R2), data sheet equation 3; VFB 792 mV to 817 mV with power save mode, 1 % resistors."""
     ratio = float(Resistance(top).value) / float(Resistance(bottom).value)
-    return Voltage(min=0.591 * (1 + ratio * 0.99 / 1.01), max=0.609 * (1 + ratio * 1.01 / 0.99))
+    return Voltage(min=0.792 * (1 + ratio * 0.99 / 1.01), max=0.817 * (1 + ratio * 1.01 / 0.99))
 
 
 check(
@@ -30,8 +30,8 @@ check(
 
 Component(
     name="BUCK",
-    symbol=Symbol("../components/TPS62A02DRLR/TPS62A02DRLR.kicad_sym"),
-    pins={"VIN": VIN, "GND": GND, "EN": EN, "SW": SW, "FB": FB, "PG": PG},
+    symbol=Symbol("../components/TPS62085RLTR/TPS62085RLTR.kicad_sym"),
+    pins={"VIN": VIN, "GND": GND, "EN": EN, "SW": SW, "FB": FB, "VOS": VOUT, "PG": PG},
 )
 Component(
     name="L",

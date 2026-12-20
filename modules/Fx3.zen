@@ -124,16 +124,17 @@ for i, lines in enumerate(ARRAYS):
 for line in ["PCLK", "FLAGA", "FLAGB"]:
     R("R_" + line, "22", getattr(GPIF, line), getattr(FX3, line))
 
-# 19.2 MHz crystal, CL = 12 pF: 2 x (12 pF - 3 pF stray) = 18 pF.
+# 19.2 MHz crystal, CL = 9 pF: 2 x (9 pF - 3 pF stray) = 12 pF, as in AN70707 figure 9. Its drive level limit is 300 uW;
+# AN70707 equation 1 gives 123 uW at most.
 Component(
     name="Y_FX3",
-    symbol=Symbol("../components/XL2EL89COI-111YLC-19.2M/XL2EL89COI-111YLC-19.2M.kicad_sym"),
+    symbol=Symbol("../components/L327S192F11L/L327S192F11L.kicad_sym"),
     prefix="Y",
     pins={"XIN": XTALIN, "XOUT": XTALOUT, "GND": GND},
-    properties={"value": "19.2MHz 12pF"},
+    properties={"value": "19.2MHz 9pF"},
 )
-C("C_XTALIN", "18pF", XTALIN, GND)
-C("C_XTALOUT", "18pF", XTALOUT, GND)
+C("C_XTALIN", "12pF", XTALIN, GND)
+C("C_XTALOUT", "12pF", XTALOUT, GND)
 
 R("R_USB3", "200", R_USB3, GND)
 R("R_USB2", "6.04k", R_USB2, GND)

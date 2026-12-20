@@ -45,6 +45,24 @@ expects different net names.
 LVDS pairs are 0.12 mm wide with a 0.15 mm gap (100 ohm), USB pairs 0.15 mm with a 0.15 mm gap (90 ohm). Ask JLCPCB for
 controlled impedance.
 
+## Verification
+
+The design was checked against the specification and the manufacturers' documents. Results, open items and the next layout
+steps are in [VERIFICATION.md](VERIFICATION.md). The schematic passes. The PCB file still has to be updated with the
+parts that were changed during the checks.
+
+- **Pin numbers:** every FPGA and FX3 ball in the symbols was compared with AMD's and Infineon's pin lists.
+- **FPGA I/O:** a test design that uses all 80 connected I/Os was built in Vivado and simulated with data at full rate. Its
+  pin constraints are generated from the schematic. Repeat it with `RTL/run.sh`.
+- **FPGA configuration:** the straps and pull-ups were checked against AMD's configuration guide.
+- **FX3:** the boot mode, clock straps, reset and all 42 GPIF signals were checked against Infineon's documents.
+- **USB:** the TX and RX paths, AC coupling and USB-C controller straps were checked against TI's reference circuit.
+- **Regulators:** the worst-case voltages, output capacitance, supply order and inrush current were calculated.
+- **Decoupling and crystal:** the capacitors were compared with AMD's and Infineon's requirements, and the load and drive
+  level of the crystal were calculated.
+- **Power:** the FPGA currents were estimated from the simulated activity and compared, together with all other loads, with
+  the regulator ratings. Repeat it with `RTL/run.sh power`.
+
 ## Swapping pins during layout
 
 `modules/Fpga.zen` has two tables, `LVDS` and `GPIF_BALLS`, that map lanes and GPIF lines to FPGA balls. Edit them to

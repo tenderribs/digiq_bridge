@@ -2,7 +2,7 @@
 
 Order: V5, V1P0, then V1P8 with V1P2, then V3P3, then V2P5. This gives VCCINT/VCCBRAM, VCCAUX, VCCO for the
 Artix-7 and core before I/O for the FX3. Each enable comes from the power-good output of the rail before it:
-1.0 V through a divider cannot reach the 1.2 V enable threshold of the TPS62A02.
+the 1.0 V rail itself cannot reliably reach the 1.0 V enable threshold of the TPS62085.
 """
 
 load("@stdlib/checks.zen", "voltage_within")
@@ -35,15 +35,28 @@ Tvs(
 C("C_VBUS", "4.7uF 25V", VBUS, GND)
 C("C_VBUS_HF", "100nF", VBUS, GND)
 
-# Current limit = 6800 / R_SET = 1.45 A (SY6280 data sheet).
+# Data sheet SLVSE57C. Current limit = 2000 / R_ILM + 0.04 = 1.37 A (equation 4). Output ramp = 42000 / C_DVDT[pF] =
+# 0.42 V/ms (equation 3): 12 ms, and about 35 mA into the capacitors on V5, well below what USB allows at plug-in.
+# The output is clamped at 5.9 V at most.
 EN_V5 = Net("EN_V5")
-ISET = Net("ISET")
+ILM = Net("ILM")
+DVDT = Net("DVDT")
 Component(
     name="SW_V5",
-    symbol=Symbol("../components/SY6280AAC/SY6280AAC.kicad_sym"),
-    pins={"IN": VBUS, "GND": GND, "EN": EN_V5, "OUT": V5, "ISET": ISET},
+    symbol=Symbol("../components/TPS259531DSGR/TPS259531DSGR.kicad_sym"),
+    pins={
+        "IN": VBUS,
+        "GND": GND,
+        "EP": GND,
+        "EN": EN_V5,
+        "OUT": V5,
+        "ILM": ILM,
+        "DVDT": DVDT,
+        "FLT": NotConnected(),
+    },
 )
-R("R_ISET", "4.7k", ISET, GND)
+R("R_ILM", "1.5k", ILM, GND)
+C("C_DVDT", "100nF", DVDT, GND)
 R("R_EN_V5", "100k", VBUS, EN_V5)
 C("C_EN_V5", "100nF", EN_V5, GND)
 C("C_V5_1", "22uF", V5, GND)
@@ -54,19 +67,20 @@ PG_V1P0 = Net("PG_V1P0")
 PG_AUX = Net("PG_AUX")
 PG_V3P3 = Net("PG_V3P3")
 
+# The delay keeps the 1.0 V converter off until V5 has finished its ramp, even if it starts at 0.4 V on EN (VIL).
 R("R_EN_V1P0", "100k", V5, EN_V1P0)
-C("C_EN_V1P0", "100nF", EN_V1P0, GND)
-Buck(name="BUCK_V1P0", r_top="20k", r_bottom="30k", VIN=V5, VOUT=V1P0, GND=GND, EN=EN_V1P0, PG=PG_V1P0)
+C("C_EN_V1P0", "1uF", EN_V1P0, GND)
+Buck(name="BUCK_V1P0", r_top="7.5k", r_bottom="30k", VIN=V5, VOUT=V1P0, GND=GND, EN=EN_V1P0, PG=PG_V1P0)
 
 R("R_PG_V1P0", "100k", V5, PG_V1P0)
 C("C_PG_V1P0", "10nF", PG_V1P0, GND)
-Buck(name="BUCK_V1P8", r_top="20k", r_bottom="10k", VIN=V5, VOUT=V1P8, GND=GND, EN=PG_V1P0, PG=PG_AUX)
-Buck(name="BUCK_V1P2", r_top="20k", r_bottom="20k", VIN=V5, VOUT=V1P2, GND=GND, EN=PG_V1P0, PG=PG_AUX)
+Buck(name="BUCK_V1P8", r_top="15k", r_bottom="12k", VIN=V5, VOUT=V1P8, GND=GND, EN=PG_V1P0, PG=PG_AUX)
+Buck(name="BUCK_V1P2", r_top="10k", r_bottom="20k", VIN=V5, VOUT=V1P2, GND=GND, EN=PG_V1P0, PG=PG_AUX)
 
 # Wired AND: V3P3 starts when both V1P8 and V1P2 are good.
 R("R_PG_AUX", "100k", V5, PG_AUX)
 C("C_PG_AUX", "10nF", PG_AUX, GND)
-Buck(name="BUCK_V3P3", r_top="68k", r_bottom="15k", VIN=V5, VOUT=V3P3, GND=GND, EN=PG_AUX, PG=PG_V3P3)
+Buck(name="BUCK_V3P3", r_top="47k", r_bottom="15k", VIN=V5, VOUT=V3P3, GND=GND, EN=PG_AUX, PG=PG_V3P3)
 
 R("R_PG_V3P3", "100k", V3P3, PG_V3P3)
 C("C_PG_V3P3", "10nF", PG_V3P3, GND)
@@ -77,8 +91,8 @@ Component(
 )
 C("C_V2P5_IN", "1uF", V3P3, GND)
 
-# Regulator output capacitors. They are also the 47 uF bulk capacitors that UG483 table 2-1 asks for, because the
-# TPS62A02 is specified for at most 47 uF.
+# Regulator output capacitors. They are also the 47 uF bulk capacitors that UG483 table 2-2 asks for. The
+# TPS62085 is specified for up to 150 uF (data sheet table 9-3); V1P0 has 158 uF, inside the +20 % that TI allows.
 C("C_V1P0", "47uF", V1P0, GND)
 C("C_V1P8", "47uF", V1P8, GND)
 C("C_V1P2", "22uF", V1P2, GND)

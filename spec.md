@@ -55,7 +55,7 @@ The board is ordered from JLCPCB (PCB + assembly). Every part must be orderable 
 ### Power
 - Bus-powered from USB-C VBUS (5 V). Board budget about 2 W, about 0.45 A at 5 V.
 - VBUS input: TVS for a 5 V bus; at most 10 µF directly on VBUS; current-limited load switch with soft-start (about 1.5 A limit) from JLCPCB stock; bulk capacitance after the switch.
-- Rails, each a TI TPS62A02DRLR buck (LCSC C5350187, 2 A) unless noted:
+- Rails, each a TI TPS62085RLTR buck (LCSC C130072, 3 A) unless noted:
   - 1.0 V: FPGA VCCINT and VCCBRAM.
   - 1.8 V: FPGA VCCAUX (and VCCADC if used).
   - 1.2 V: FX3 core and the supplies the FX3 data sheet specifies at 1.2 V.
@@ -75,7 +75,7 @@ The board is ordered from JLCPCB (PCB + assembly). Every part must be orderable 
 | USB-C receptacle | JAE DX07S024JJ2R1300 | C2977282 | 24-pin |
 | USB ESD | TI TPD4E05U06DQAR | C920310 | SuperSpeed pairs |
 | Config flash | Winbond W25Q128JVSIQ | C97521 | Basic part |
-| Bucks | TI TPS62A02DRLR | C5350187 | 1.0, 1.2, 1.8, 3.3 V |
+| Bucks | TI TPS62085RLTR | C130072 | 1.0, 1.2, 1.8, 3.3 V |
 | Digital I/Q connector | 3M 10226-1210PE | none | JLCPCB Global Sourcing (DigiKey 3M1817-ND) |
 
 Commodity parts (19.2 MHz crystal, 100 MHz oscillator, LDO, load switch, TVS, EEPROM, LEDs, buttons, passives): choose JLCPCB basic or preferred parts where one fits, else extended parts with at least several hundred in stock. Record the LCSC number for every part in the schematic (an `LCSC` field) so the BOM exports directly for JLCPCB.

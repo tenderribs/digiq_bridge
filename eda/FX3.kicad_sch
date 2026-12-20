@@ -3292,6 +3292,179 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "L327S192F11L"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Y"
+				(at -7.62 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "L327S192F11L"
+				(at -7.62 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Crystal_SMD_3225-4Pin_3.2x2.5mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "${KIPRJMOD}/../components/L327S192F11L/L327S192F11L.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "19.2 MHz crystal, 9 pF, 10 ppm, 3.2 x 2.5 mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer_Name" "Lucki"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer_Part_Number" "L327S192F11L"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "L327S192F11L_1_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "XIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "XOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "R_Small"
 			(pin_numbers
 				(hide yes)
@@ -3685,179 +3858,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "XL2EL89COI-111YLC-19.2M"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "Y"
-				(at -7.62 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "XL2EL89COI-111YLC-19.2M"
-				(at -7.62 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Crystal_SMD_3225-4Pin_3.2x2.5mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "${KIPRJMOD}/../components/XL2EL89COI-111YLC-19.2M/XL2EL89COI-111YLC-19.2M.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "19.2 MHz crystal, 12 pF, 20 ppm, 3.2 x 2.5 mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Name" "YXC"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Part_Number" "XL2EL89COI-111YLC-19.2M"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "XL2EL89COI-111YLC-19.2M_1_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin passive line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "XIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "XOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -16647,7 +16647,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18pF 50V C0G"
+		(property "Value" "12pF 50V C0G"
 			(at 261.28 188.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16680,7 +16680,7 @@
 				)
 			)
 		)
-		(property "Description" "18pF 50V C0G"
+		(property "Description" "12pF 50V C0G"
 			(at 259.08 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -16691,7 +16691,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1549"
+		(property "LCSC" "C1547"
 			(at 259.08 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -16702,7 +16702,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG180J500NT"
+		(property "MPN" "0402CG120J500NT"
 			(at 259.08 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -19489,7 +19489,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18pF 50V C0G"
+		(property "Value" "12pF 50V C0G"
 			(at 240.96 188.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19522,7 +19522,7 @@
 				)
 			)
 		)
-		(property "Description" "18pF 50V C0G"
+		(property "Description" "12pF 50V C0G"
 			(at 238.76 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -19533,7 +19533,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1549"
+		(property "LCSC" "C1547"
 			(at 238.76 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -19544,7 +19544,7 @@
 				)
 			)
 		)
-		(property "MPN" "0402CG180J500NT"
+		(property "MPN" "0402CG120J500NT"
 			(at 238.76 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -20439,7 +20439,7 @@
 		)
 	)
 	(symbol
-		(lib_id "XL2EL89COI-111YLC-19.2M")
+		(lib_id "L327S192F11L")
 		(at 200.66 187.96 0)
 		(unit 1)
 		(body_style 1)
@@ -20460,7 +20460,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "19.2MHz 12pF"
+		(property "Value" "19.2MHz 9pF"
 			(at 193.04 181.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20471,7 +20471,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "tenderribs_digiq_bridge_components_XL2EL89COI-111YLC-19.2M:Crystal_SMD_3225-4Pin_3.2x2.5mm"
+		(property "Footprint" "tenderribs_digiq_bridge_components_L327S192F11L:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 			(at 200.66 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -20493,7 +20493,7 @@
 				)
 			)
 		)
-		(property "Description" "19.2 MHz crystal, 12 pF, 20 ppm, 3.2 x 2.5 mm"
+		(property "Description" "19.2 MHz crystal, 9 pF, 10 ppm, 3.2 x 2.5 mm"
 			(at 200.66 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -20504,7 +20504,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C18213026"
+		(property "LCSC" "C7423066"
 			(at 200.66 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -20515,7 +20515,7 @@
 				)
 			)
 		)
-		(property "MPN" "XL2EL89COI-111YLC-19.2M"
+		(property "MPN" "L327S192F11L"
 			(at 200.66 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -20526,7 +20526,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YXC"
+		(property "Manufacturer" "Lucki"
 			(at 200.66 187.96 0)
 			(hide yes)
 			(show_name no)

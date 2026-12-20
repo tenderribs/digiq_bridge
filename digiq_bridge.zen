@@ -89,6 +89,7 @@ Fx3(
 UsbC(
     name="USBC",
     VBUS=VBUS,
+    V5=V5,
     V3P3=V3P3,
     GND=GND,
     SSTX=SSTX,

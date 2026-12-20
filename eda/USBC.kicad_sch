@@ -2051,6 +2051,145 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "VCC_1"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR0200"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "VCC"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"VCC\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "VCC_1_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VCC_1_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "CC controller (UFP) and SuperSpeed 2:1 mux"
 		(exclude_from_sim no)
@@ -3399,7 +3538,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1b8e40d2-7000-5f70-a5b2-f0d260ebe42c")
-		(property "Reference" "C98"
+		(property "Reference" "C99"
 			(at 342.56 171.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3507,7 +3646,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/6536b15b-988a-5436-a22f-19d1d675aaa3"
-					(reference "C98")
+					(reference "C99")
 					(unit 1)
 				)
 			)
@@ -4050,8 +4189,9 @@
 		)
 	)
 	(symbol
+		(lib_name "VCC_1")
 		(lib_id "VCC")
-		(at 340.36 170.18 0)
+		(at 295.91 83.82 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4059,9 +4199,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "54658c5f-9788-4c02-9a86-d572aec5e2f7")
-		(property "Reference" "#PWR0194"
-			(at 340.36 170.18 0)
+		(fields_autoplaced yes)
+		(uuid "546f9fc1-8385-5ae3-b5f0-65e842255be9")
+		(property "Reference" "#PWR0212"
+			(at 295.91 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4071,8 +4212,8 @@
 				)
 			)
 		)
-		(property "Value" "VBUS"
-			(at 340.36 166.37 0)
+		(property "Value" "V5"
+			(at 291.51 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4082,7 +4223,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 340.36 170.18 0)
+			(at 295.91 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4093,7 +4234,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 170.18 0)
+			(at 295.91 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4104,7 +4245,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 340.36 170.18 0)
+			(at 295.91 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4115,7 +4256,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 340.36 170.18 0)
+			(at 295.91 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4126,12 +4267,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bca70a7f-f4e9-452d-841a-55f6268cd407")
+			(uuid "2d1f8b05-f952-59a8-b6ff-700b8d0a0af7")
 		)
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/6536b15b-988a-5436-a22f-19d1d675aaa3"
-					(reference "#PWR0194")
+					(reference "#PWR0212")
 					(unit 1)
 				)
 			)
@@ -5018,94 +5159,6 @@
 		)
 	)
 	(symbol
-		(lib_id "VCC")
-		(at 295.91 83.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "836c8fba-9620-4ccd-b2c0-5c3980dbd810")
-		(property "Reference" "#PWR0200"
-			(at 295.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBUS"
-			(at 290.31 83.82 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 295.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 295.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 295.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "global power"
-			(at 295.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "22db6914-2dea-4fec-8230-7cef20b2285b")
-		)
-		(instances
-			(project "digiq_bridge"
-				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/6536b15b-988a-5436-a22f-19d1d675aaa3"
-					(reference "#PWR0200")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "R_Small")
 		(at 187.96 180.34 90)
 		(unit 1)
@@ -5818,6 +5871,96 @@
 		)
 	)
 	(symbol
+		(lib_name "VCC_1")
+		(lib_id "VCC")
+		(at 340.36 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "cd88ebe5-0b0f-50da-98cf-2a200cf9d3e4")
+		(property "Reference" "#PWR0213"
+			(at 340.36 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "V5"
+			(at 340.36 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 340.36 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 340.36 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 340.36 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "31ec773b-a8c9-5959-8da9-7f1c579d49f0")
+		)
+		(instances
+			(project "digiq_bridge"
+				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/6536b15b-988a-5436-a22f-19d1d675aaa3"
+					(reference "#PWR0213")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "C_Small")
 		(at 365.76 172.72 0)
 		(unit 1)
@@ -5828,7 +5971,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ce0bbdad-fb25-5e88-a11c-b74d8ba9c92d")
-		(property "Reference" "C97"
+		(property "Reference" "C98"
 			(at 367.96 171.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5936,7 +6079,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/6536b15b-988a-5436-a22f-19d1d675aaa3"
-					(reference "C97")
+					(reference "C98")
 					(unit 1)
 				)
 			)
@@ -5953,7 +6096,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d52c70b9-97ca-55e9-b459-6d63f88c750b")
-		(property "Reference" "C95"
+		(property "Reference" "C96"
 			(at 63.5 177.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6059,7 +6202,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/6536b15b-988a-5436-a22f-19d1d675aaa3"
-					(reference "C95")
+					(reference "C96")
 					(unit 1)
 				)
 			)
@@ -6577,7 +6720,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e2a7e131-4d31-5755-bfcf-8a4e3c3e2922")
-		(property "Reference" "C96"
+		(property "Reference" "C97"
 			(at 63.5 167.78 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6683,7 +6826,7 @@
 		(instances
 			(project "digiq_bridge"
 				(path "/513d9cc1-d27a-514d-a37c-2f1ca04dddfa/6536b15b-988a-5436-a22f-19d1d675aaa3"
-					(reference "C96")
+					(reference "C97")
 					(unit 1)
 				)
 			)

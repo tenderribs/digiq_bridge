@@ -5,6 +5,9 @@ load("@stdlib/interfaces.zen", "DiffPair")
 load("./Passives.zen", "C", "R")
 
 VBUS = io(Power(voltage="4.5V to 5.5V"), checks=voltage_within("4.5V to 5.5V"))
+V5 = io(
+    Power(voltage="4.4V to 5.5V"), help="Behind the 5 V switch, which limits it to less than the 6 V rating of VDD5"
+)
 V3P3 = io(Power(voltage="3.2V to 3.45V"), checks=voltage_within("3.0V to 3.6V"))
 GND = io(Ground)
 SSTX = io(DiffPair, help="FX3 transmit pair")
@@ -83,7 +86,7 @@ Component(
         "TX2N": TX2.N,
         "RX2P": RX2.P,
         "RX2N": RX2.N,
-        "VDD5": VBUS,
+        "VDD5": V5,
         "VCC33": V3P3,
         "GND": GND,
         "TXP": MUX_TX.P,
@@ -109,7 +112,7 @@ R("R_DIR", "200k", V3P3, DIR)
 R("R_OUT1", "200k", V3P3, OUT1)
 R("R_OUT2", "200k", V3P3, OUT2)
 R("R_OUT3", "200k", V3P3, OUT3)
-C("C_VDD5", "100nF", VBUS, GND)
+C("C_VDD5", "100nF", V5, GND)
 C("C_VCC33", "100nF", V3P3, GND)
 
 # AC coupling of the FX3 transmitter. The host couples the receive pair on its side.
